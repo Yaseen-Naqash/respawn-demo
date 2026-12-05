@@ -1,0 +1,20 @@
+<div class="list-row">
+  <%- imageTag(charImage(profile.cls), profile.name, 'avatar') %>
+  <b>
+    <button data-act="profile" data-id="<%- profile.id %>"><%- esc(profile.name) %></button>
+    <small class="sub"><%- classData[profile.cls][2] %> · LV <%- levelOf(profile.xp) %> · <%- profile.online ? 'آنلاین' : 'آفلاین' %></small>
+  </b>
+  <% if (account.requests.includes(profile.id)) { %>
+  <%- btn('قبول', 'accept-friend', profile.id, 'line') + btn('رد', 'reject-friend', profile.id, 'text-btn') %>
+  <% } else { %>
+  <% if (account.friends.includes(profile.id)) { %>
+  <% if (account.guild) { %>
+  <%- btn(account.invites.includes(profile.id) ? 'دعوت ارسال شد' : 'دعوت به گروه', 'guild-invite', profile.id, 'text-btn') %>
+  <% } else { %>
+  <small>دوستته</small>
+  <% } %>
+  <% } else { %>
+  <%- btn(account.sent.includes(profile.id) ? 'ارسال شده' : 'درخواست دوستی', 'friend-send', profile.id, 'text-btn') %>
+  <% } %>
+  <% } %>
+</div>

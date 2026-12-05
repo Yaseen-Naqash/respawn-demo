@@ -1,0 +1,41 @@
+<%- banner('HALL OF PLAYERS', 'تالار بازیکنان', 'سطح، کشف‌ها، مأموریت‌ها و فعالیتت توی ریسپان روی رتبه‌ت اثر دارن.', world('trophy'), 'trophy') %>
+<div class="wrap page-space">
+  <%- chips(rankTabs, 'rank-tab', filters.rank) %>
+  <div class="toolbar"><%- chips([['week', 'هفتگی'], ['month', 'ماهانه'], ['all', 'همه زمان‌ها']], 'rank-period', filters.period) %><%- filters.rank === 'classes' ? selectField('کلاس', 'rankClass', [['all', 'همه'], ...classData.map((c, index) => [index, c[2]])], filters.rankClass) : '' %></div>
+  <% if (guild) { %>
+  <%- guildRanking() %>
+  <% } else { %>
+  <div class="podium" dir="ltr">
+    <% ([1, 0, 2]).forEach((n) => { %>
+    <% const profile = shown[n]; %>
+    <% if (profile) { %>
+    <button class="podium-member rank-<%- n %>" data-act="profile" data-id="<%- profile.id %>">
+      <%- imageTag(charImage(profile.cls, stageOf(profile.xp)), profile.name) %>
+      <div>
+        <span class="medal"><%- ic('trophy', 21) %> 0<%- n + 1 %></span>
+        <b><%- esc(profile.name) %></b>
+        <small><%- profile.score %> PTS</small>
+      </div>
+    </button>
+    <% } %>
+    <% }); %>
+  </div>
+  <% if (player()) { %>
+  <p class="box">رتبه‌ت توی این جدول · <%- me < 0 ? 'توی کلاس انتخاب‌شده نیستی' : fa(me + 1) %> <%- player().public ? '' : ' · رتبه‌ت برای بقیه مخفیه' %></p>
+  <% } %>
+  <div class="ranking-list">
+    <% (shown).forEach((profile, index) => { %>
+    <button class="rank-line" data-act="profile" data-id="<%- profile.id %>">
+      <span><%- fa(index + 1) %></span>
+      <%- imageTag(charImage(profile.cls), profile.name, 'avatar') %>
+      <b dir="ltr"><%- esc(profile.name) %></b>
+      <small><%- classData[profile.cls][2] %></small>
+      <b class="mono">
+        <%- profile.score %>
+        <small>PTS</small>
+      </b>
+    </button>
+    <% }); %>
+  </div>
+  <% } %>
+</div>

@@ -1,0 +1,15 @@
+<div class="viewer">
+  <% if (memory.video) { %>
+  <video controls playsinline preload="metadata" poster="<%- esc(memory.img) %>" src="<%- esc(memory.src || world('archive-reel').replace('.webp', '.mp4')) %>"></video>
+  <% } else { %>
+  <%- imageTag(memory.img, memory.name) %>
+  <% } %>
+  <button class="fullscreen" data-act="fullscreen" aria-label="تمام صفحه"><%- ic('scan') %></button>
+</div>
+<div class="modal-detail">
+  <small><%- date(memory.date) %> · <%- esc(memory.type) %></small>
+  <h2><%- esc(memory.name) %></h2>
+  <p><%- esc(memory.desc) %></p>
+  <p>عکس نمونه از خاطرات کافه</p>
+  <%- profile ? btn('@' + profile.name, 'profile', profile.id, 'line') : '' %> <%- guild ? link(esc(guild.name), 'squads', 'line') : '' %> <%- memory.eid ? btn('جزئیات رویداد', 'event', memory.eid, 'line') : '' %>
+</div>

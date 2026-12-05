@@ -1,0 +1,8 @@
+<label class="field">
+  <%- label %>
+  <select name="<%- name %>">
+    <% (opts).forEach(([v, t]) => { %>
+    <option value="<%- esc(v) %>" <%- String(v) === String(selected) ? 'selected' : '' %>><%- esc(t) %></option>
+    <% }); %>
+  </select>
+</label>

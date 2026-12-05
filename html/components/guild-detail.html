@@ -1,0 +1,12 @@
+<div class="form-pane">
+  <div class="guild-mark" style="--accent: <%- guild.color %>"><%- ic(guild.icon, 54) %></div>
+  <h2 dir="ltr"><%- esc(guild.name) %></h2>
+  <p><%- esc(guild.desc) %></p>
+  <p>رهبر · <%- esc(allPlayers().find(profile => profile.id === guild.leader)?.name || db.accounts[guild.leader]?.name || 'بنیان‌گذار') %></p>
+  <p>سطح گروه <%- fa(1 + Math.floor(gx / 1000)) %> · <%- gx %> GXP</p>
+  <p>اعضا · <%- members.map(memory => esc(memory.name)).join('، ') %></p>
+  <p>مأموریت گروه · Squad Assembly</p>
+  <p>دستاورد · <%- gx >= 1000 ? 'همراهان منطقه' : 'هنوز نشانی نگرفتن' %></p>
+  <p>آخرین فعالیت · <%- esc(guild.last || 'گردهمایی بازیکنان در شبکه') %></p>
+  <%- account?.guild === id ? btn('خروج از گروه', 'leave-guild', id, 'line') : btn(account?.guild ? 'برو توی این گروه' : 'عضویت در گروه', 'join-guild', id, 'primary') %> <%- link('مأموریت‌های گروه', 'missions', 'line') %>
+</div>

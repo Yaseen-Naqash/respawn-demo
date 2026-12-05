@@ -1,0 +1,24 @@
+<div class="topbar wrap" dir="ltr">
+  <%- brand() %>
+  <nav class="desktop-nav" dir="rtl" aria-label="منوی اصلی">
+    <% (links).forEach(([k, t]) => { %>
+    <a href="#<%- k %>" <%- k === route ? 'aria-current="page"' : '' %>><%- t %></a>
+    <% }); %>
+  </nav>
+  <div class="head-tools">
+    <% if (account) { %>
+    <button class="tool" data-act="notifications" aria-label="اعلان‌ها"><%- ic('bell', 17) %></button>
+    <% } %>
+    <button
+      class="tool sound-control"
+      data-act="sound"
+      aria-label="<%- db.sound ? 'قطع صدا' : 'فعال کردن صدا' %>"
+      aria-pressed="<%- db.sound %>"
+      title="صدای سایت"
+    >
+      <%- ic(db.sound ? 'sound' : 'mute', 17) %>
+    </button>
+    <%- link(account ? esc(account.name) : 'وارد شو', account ? 'dashboard' : 'join', 'login', 'user') %>
+    <button class="tool nav-open" data-act="nav" aria-label="باز کردن منو" aria-controls="dialog" aria-expanded="false"><%- ic('menu') %></button>
+  </div>
+</div>

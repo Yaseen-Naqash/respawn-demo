@@ -1,0 +1,9 @@
+<div class="wrap page-space">
+  <%- head('CHARACTER IDENTITY', account ? 'شخصیت من' : 'شش کلاس سایبرپانکی') %>
+  <%- selector(classIndex, 0, 'choose-class', {
+    locked: !!account,
+    appearanceLevel,
+    currentLevel
+  }) %>
+  <div class="join-bottom"><%- account ? link('مرکز فرماندهی', 'dashboard', 'line') : link('این کاراکتر رو بساز', 'join', 'primary', 'user') %></div>
+</div>

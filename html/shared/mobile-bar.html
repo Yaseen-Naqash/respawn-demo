@@ -1,0 +1,12 @@
+<% const destinations = [
+  ['home', 'خانه', 'home'],
+  ['menu', 'منوی کافه', 'cup'],
+  ['events', 'رویدادها', 'calendar'],
+  [account ? 'dashboard' : 'join', 'بازیکن', 'user']
+]; %>
+<% destinations.forEach(([destination, label, icon]) => { %>
+<a href="#<%- destination %>" class="<%- destination === currentRoute ? 'on' : '' %>">
+  <%- ic(icon, 17) %><%- label %>
+</a>
+<% }); %>
+<button data-act="nav" aria-controls="dialog" aria-expanded="false"><%- ic('menu', 17) %>بیشتر</button>

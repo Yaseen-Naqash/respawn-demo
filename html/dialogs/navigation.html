@@ -1,0 +1,72 @@
+<!-- Mobile navigation. The same destinations remain available in the desktop header/sidebar. -->
+<div class="navigation-content">
+  <div class="navigation-heading">
+    <%- brand() %>
+    <span class="navigation-network">
+      <i class="statusdot"></i>
+      NETWORK ONLINE
+    </span>
+  </div>
+
+  <section class="navigation-identity">
+    <% if (account) { %>
+    <img src="<%- charImage(account.cls, stageOf(account.xp)) %>" alt="" class="navigation-avatar" />
+    <div>
+      <span class="navigation-caption">کاراکتر بازیکن</span>
+      <strong dir="ltr"><%- esc(account.name) %></strong>
+      <small>
+        LEVEL <%- levelOf(account.xp) %>
+        <span>·</span>
+        <%- account.rc %> RC
+      </small>
+    </div>
+    <a class="navigation-profile" href="#dashboard" aria-label="مرکز فرماندهی"><%- ic('scan', 22) %></a>
+    <% } else { %>
+    <div>
+      <span class="navigation-caption">YOUR NEXT LIFE STARTS HERE</span>
+      <h2>وارد دنیای ریسپان شو</h2>
+      <a href="#join" class="navigation-join"><%- ic('user', 17) %> ساخت کاراکتر</a>
+    </div>
+    <% } %>
+  </section>
+
+  <nav class="navigation-primary" aria-label="منوی ریسپان">
+    <% const navigationIcons = ['home', 'cup', 'game', 'calendar', 'trophy', 'camera']; %>
+    <% links.forEach(([destination, label], index) => { %>
+    <a href="#<%- destination %>" <%- destination === currentRoute ? 'aria-current="page"' : '' %>>
+      <span class="navigation-link-icon"><%- ic(navigationIcons[index], 21) %></span>
+      <span><%- label %></span>
+      <span class="navigation-chevron"><%- ic('back', 16) %></span>
+    </a>
+    <% }); %>
+  </nav>
+
+  <details class="navigation-player" <%- account ? 'open' : '' %>>
+    <summary>بخش بازیکن <%- ic('down', 17) %></summary>
+    <nav aria-label="ابزارهای بازیکن">
+      <% plinks.filter(([destination]) => !links.some(([page]) => page === destination)).forEach(([destination, label, icon]) => { %>
+      <a href="#<%- destination %>" <%- destination === currentRoute ? 'aria-current="page"' : '' %>>
+        <%- ic(icon, 17) %>
+        <span><%- label %></span>
+      </a>
+      <% }); %>
+      <a href="#hall">
+        <%- ic('trophy', 17) %>
+        <span>تالار افتخارات</span>
+      </a>
+    </nav>
+  </details>
+
+  <button class="navigation-guide" data-act="guide">
+    <img src="assets/guide/pix.webp" alt="" />
+    <span>
+      <b>با PIX آشنا شو</b>
+      <small>ببین چطور بازی کنی و جایزه بگیری</small>
+    </span>
+    <%- ic('play', 16) %>
+  </button>
+  <div class="navigation-bottom">
+    <span dir="ltr">DRINK. PLAY. LEVEL UP.</span>
+    <button class="quiet" data-act="demo"><%- ic('terminal', 15) %> کنترل دمو</button>
+  </div>
+</div>

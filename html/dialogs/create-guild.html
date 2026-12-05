@@ -1,0 +1,23 @@
+<div class="form-pane">
+  <h2>ایجاد گروه</h2>
+  <p>با ساختن این گروه، عضویتت توی گروه قبلی تموم می‌شه.</p>
+  <form class="form-stack" data-form="guild" data-id="">
+    <label class="field">
+      نام گروه
+      <input name="name" type="text" value="" required minlength="3" maxlength="32" />
+    </label>
+    <label class="field">
+      درباره گروه
+      <input name="desc" type="text" value="" required maxlength="140" />
+    </label>
+    <label class="field">
+      نشان گروه
+      <select name="icon">
+        <% (['flame', 'wolf', 'pulse', 'ghost', 'cpu', 'hex'].map(x => [x, x])).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String("") ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <button class="btn primary" type="submit">گروه رو بساز</button>
+  </form>
+</div>

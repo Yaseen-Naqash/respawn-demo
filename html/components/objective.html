@@ -1,0 +1,22 @@
+<div class="form-pane">
+  <div class="kicker">OBJECTIVE</div>
+  <h2><%- esc(query.name) %></h2>
+  <p><%- fa(query.target) %> <%- metrics[query.metric] %> · <%- query.xp %> XP + <%- query.rc %> RC</p>
+  <% if (query.metric === 'puzzle') { %>
+  <form class="form-stack" data-form="puzzle" data-id="">
+    <p>رمز همون کلمهٔ «نئون» به انگلیسیه.</p>
+    <label class="field">
+      رمز چهار حرفی
+      <input name="code" type="text" value="" required dir="ltr" />
+    </label>
+    <button class="btn primary" type="submit">بررسی رمز</button>
+  </form>
+  <% } else { %>
+  <% if (query.metric === 'signal') { %>
+  <p>فرکانس مخفی رو بین خط‌های شبکه پیدا کن.</p>
+  <%- btn('اسکن فرکانس ۲۰۷۷', 'signal', '', 'primary', 'scan') %>
+  <% } else { %>
+  <%- link('رفتن به هدف', destination || 'dashboard', 'primary') %>
+  <% } %>
+  <% } %>
+</div>

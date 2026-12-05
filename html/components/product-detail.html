@@ -1,0 +1,18 @@
+<%- imageTag(item.img, item.name, 'modal-photo') %>
+<div class="modal-detail">
+  <div class="kicker"><%- esc(item.en) %></div>
+  <h2><%- esc(item.name) %></h2>
+  <p><%- esc(item.desc) %></p>
+  <p>
+    <b>ترکیبات</b>
+    · <%- esc(item.ingredients) %>
+  </p>
+  <div class="price">
+    <strong><%- fa(item.cost) %> تومان</strong>
+    <span class="mono">+<%- item.xp %> XP</span>
+  </div>
+  <p><%- item.available ? 'می‌تونی سفارشش بدی' : 'فعلاً موجود نیست' %> <%- account?.discovered.includes(id) ? ' · توی دفتر کشف‌هات هست' : '' %></p>
+  <button class="btn primary" data-act="order" data-id="<%- esc(id) %>" <%- item.available ? '' : 'disabled' %>>
+    <%- ic('cup', 18) %> سفارش آزمایشی
+  </button>
+</div>

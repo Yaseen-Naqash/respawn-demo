@@ -1,0 +1,23 @@
+<%- banner('HALL OF FAME', 'تالار افتخارات', 'LEGENDS NEVER DIE', world('trophy'), 'trophy') %>
+<div class="wrap page-space">
+  <%- link('بازگشت به خاطرات', 'chronicles', 'text-btn') %><%- chips([['all', 'تمام افتخارات'], ...fameTypes.map((n, index) => [index, n])], 'hall-filter', filters.hall) %>
+  <div class="hall-wall">
+    <% (legends.filter(o => filters.hall === 'all' || o.cat === +filters.hall)).forEach(({
+  p: account,
+  event,
+  name
+}) => { %>
+    <article class="hall-portrait">
+      <%- imageTag(charImage(account.cls, 2), account.name) %>
+      <div>
+        <span class="gold"><%- ic('trophy', 21) %> <%- esc(name) %></span>
+        <h3 dir="ltr"><%- esc(account.name) %></h3>
+        <p><%- classData[account.cls][2] %> · LV <%- levelOf(account.xp) %></p>
+        <p><%- esc(event.name) %> · <%- date(event.at) %></p>
+        <small>از افتخارهای ثبت‌شدهٔ ریسپان</small>
+        <%- btn('پروفایل قهرمان', 'profile', account.id, 'text-btn') %>
+      </div>
+    </article>
+    <% }); %>
+  </div>
+</div>

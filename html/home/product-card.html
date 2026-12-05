@@ -1,0 +1,31 @@
+<button class="product-card" data-act="product" data-id="<%- esc(item.id) %>">
+  <div class="product-photo">
+    <%- imageTag(item.img, item.name) %>
+    <% if (!item.available) { %>
+    <span class="label">ناموجود</span>
+    <% } else { %>
+    <% if (item.popular) { %>
+    <span class="label">محبوب</span>
+    <% } else { %>
+    <% if (item.fresh) { %>
+    <span class="label">تازه</span>
+    <% } %>
+    <% } %>
+    <% } %>
+  </div>
+  <div class="product-info">
+    <% if (showDiscovery && player()?.discovered.includes(item.id)) { %>
+    <span class="tag">کشف شده</span>
+    <% } %>
+    <small class="mono" dir="ltr"><%- esc(item.en) %></small>
+    <h3><%- esc(item.name) %></h3>
+    <p><%- esc(item.ingredients) %></p>
+    <div class="price">
+      <b>
+        <%- fa(item.cost) %>
+        <small>تومان</small>
+      </b>
+      <small dir="ltr">+<%- item.xp %> XP</small>
+    </div>
+  </div>
+</button>

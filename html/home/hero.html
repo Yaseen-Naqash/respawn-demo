@@ -1,0 +1,51 @@
+<section class="hero" aria-label="معرفی دنیای ریسپان" dir="ltr">
+  <div class="scene" style="background-image: url(&quot;<%- world(slide.img) %>&quot;)"></div>
+  <div class="scene-shade"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-top">
+      <span class="online">
+        <i></i>
+        SYSTEM ONLINE
+      </span>
+      <span class="loc">
+        <%- ic('pin', 13) %> TEHRAN, IR
+        <b>//</b>
+        <%- slide.place %>
+      </span>
+    </div>
+    <div class="hero-body">
+      <div class="hero-kicker">
+        <span></span>
+        <%- slide.k %>
+      </div>
+      <h1>
+        <span><%- slide.a %></span>
+        <em><%- slide.b %></em>
+      </h1>
+      <p dir="rtl"><%- slide.fa %></p>
+      <div class="hero-actions" dir="rtl"><%- link(slide.cta, slide.path === 'join' && player() ? 'dashboard' : slide.path, 'primary', 'enter') %><%- link(slideIndex === 2 ? 'ساخت کاراکتر' : 'منو رو ببین', slideIndex === 2 ? 'join' : 'menu', 'ghost', slideIndex === 2 ? 'user' : 'cup') %></div>
+    </div>
+    <div class="hero-base">
+      <div class="slogan">
+        <span class="slashes">///</span>
+        DRINK. PLAY. LEVEL UP.
+      </div>
+      <div class="scene-control">
+        <span class="scene-current">0<%- slideIndex + 1 %></span>
+        <span class="slide-bars">
+          <% (slides).forEach((_, index) => { %>
+          <button
+            data-act="slide"
+            data-id="<%- index %>"
+            aria-label="صحنه <%- fa(index + 1) %>"
+            aria-pressed="<%- index === slideIndex %>"
+            class="<%- index === slideIndex ? 'sel' : '' %>"
+          ></button>
+          <% }); %>
+        </span>
+        <span>03</span>
+        <button data-act="next-slide" aria-label="صحنه بعد"><%- ic('chev', 15) %></button>
+      </div>
+    </div>
+  </div>
+</section>

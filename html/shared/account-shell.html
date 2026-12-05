@@ -1,0 +1,14 @@
+<div class="wrap account">
+  <aside class="side">
+    <h3 dir="ltr">
+      PLAYER OS
+      <span class="statusdot"></span>
+    </h3>
+    <nav>
+      <% (plinks).forEach(([r, n, item]) => { %>
+      <a href="#<%- r %>" <%- route === r ? 'aria-current="page"' : '' %>><%- ic(item, 17) %><%- n %></a>
+      <% }); %>
+    </nav>
+  </aside>
+  <div class="account-main"><%- content %></div>
+</div>

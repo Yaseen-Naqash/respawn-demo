@@ -1,0 +1,112 @@
+.booking-pane {
+  --pardis-font: var(--font);
+  --pardis-bg: #171319;
+  --pardis-bg-secondary: #251b24;
+  --pardis-text: #f6edf2;
+  --pardis-text-secondary: #c9b8c2;
+  --pardis-text-disabled: #81717b;
+  --pardis-primary: #b12243;
+  --pardis-primary-hover: #ff91a9;
+  --pardis-primary-light: #422130;
+  --pardis-border: #51333f;
+  --pardis-shadow: none;
+  --pardis-radius: 0;
+  --pardis-radius-sm: 2px;
+  --pardis-radius-day: 2px;
+  --pardis-cell-size: 41px;
+  --pardis-today-border: 1px solid #ff6d8d;
+  --pardis-weekend-color: #ff9aaf;
+}
+
+.booking-header h2 {
+  margin: 0 0 4px;
+  padding-inline-end: 30px;
+}
+
+.booking-header p {
+  color: #bfb0b9;
+}
+
+.booking-date-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.booking-date-header h3 {
+  font-size: 14px;
+}
+
+.booking-date-header svg {
+  color: var(--red);
+  margin-inline-end: 4px;
+}
+
+.booking-selected-date {
+  color: #ffacbe;
+  font-size: 12px;
+}
+
+.booking-calendar.pardis-inline-host,
+.booking-calendar .pardis-calendar.pardis-inline {
+  display: block;
+  width: 100%;
+}
+
+.booking-calendar .pardis-calendar {
+  border-top: 2px solid #ae2e4a;
+}
+
+.booking-calendar .pardis-footer {
+  border-top-color: var(--pardis-border);
+}
+
+.booking-calendar .today-btn,
+.booking-calendar .pardis-day:not(.disabled):hover,
+.booking-calendar .pardis-title-chip:hover,
+.booking-calendar .pardis-nav-btn:hover {
+  color: #ffb9c9;
+}
+
+.booking-calendar .pardis-day.selected {
+  box-shadow: none;
+}
+
+.booking-calendar [tabindex]:focus-visible {
+  outline: 2px solid #ff8ea7;
+  outline-offset: -2px;
+}
+
+.booking-form {
+  margin-top: 14px;
+}
+
+.booking-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.booking-fields input {
+  color-scheme: dark;
+}
+
+.booking-form .booking-error {
+  margin: 0;
+  color: #ffacbe;
+}
+
+@media (max-width: 430px) {
+  .booking-pane { --pardis-cell-size: 38px; }
+  .booking-fields { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-calendar *, .booking-calendar *::before, .booking-calendar *::after {
+    animation: none;
+    transition: none;
+  }
+}

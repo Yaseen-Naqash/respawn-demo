@@ -1,0 +1,21 @@
+<%- banner('EVENTS & TOURNAMENTS', 'تقویم رقابت‌ها و دورهمی‌ها', 'از مسابقهٔ آرنا تا شب بازی رومیزی، برنامه‌ت رو پیدا کن و ثبت‌نام کن.', world('arena'), 'calendar') %>
+<div class="wrap page-space">
+  <%- chips([['all', 'همه رویدادها'], ['upcoming', 'پیش رو'], ['past', 'تموم‌شده']], 'event-filter', filters.event) %>
+  <div class="card-grid three section-gap">
+    <% (list).forEach((cafeEvent) => { %>
+    <article class="card event-card">
+      <%- imageTag(cafeEvent.img, cafeEvent.name) %>
+      <div class="card-pad">
+        <small class="mono"><%- esc(cafeEvent.en) %></small>
+        <h3><%- esc(cafeEvent.name) %></h3>
+        <p><%- date(cafeEvent.at) %> · <%- clock(cafeEvent.at) %></p>
+        <div class="meta-list">
+          <span><%- fa(participantCount(cafeEvent)) %> / <%- fa(cafeEvent.capacity) %> نفر</span>
+          <span><%- cafeEvent.at < now() ? 'تموم‌شده' : player()?.events.includes(cafeEvent.id) ? 'ثبت‌نام شده' : 'ثبت‌نام باز' %></span>
+        </div>
+        <%- btn('جزئیات رویداد', 'event', cafeEvent.id, 'line') %>
+      </div>
+    </article>
+    <% }); %>
+  </div>
+</div>

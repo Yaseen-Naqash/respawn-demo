@@ -1,0 +1,12 @@
+<div class="toolbar">
+  <input
+    data-input="friends"
+    type="search"
+    class="search-input"
+    value="<%- esc(friendQuery) %>"
+    placeholder="جستجوی Player ID"
+    aria-label="جستجوی بازیکن"
+  />
+</div>
+<%- chips([['all', 'همه بازیکنان'], ['friends', 'دوستان'], ['requests', 'درخواست‌های دریافتی'], ['sent', 'درخواست‌های ارسالی']], 'friend-tab', friendTab) %>
+<div class="box section-gap" id="friends-list"><%- friendRows() %></div>

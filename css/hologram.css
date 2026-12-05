@@ -1,0 +1,375 @@
+/* A brief signal distortion every nine seconds, with a quiet scan between pulses. */
+.character-display {
+  isolation: isolate;
+}
+
+.character-display:not(.hologram-stage)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 1.5% 0;
+  pointer-events: none;
+  background: var(--hologram-image) center / contain no-repeat;
+  mix-blend-mode: screen;
+  clip-path: inset(44% 0 52% 0);
+  opacity: 0;
+  animation: hologram-echo 9s linear infinite;
+}
+
+.character-display:not(.hologram-stage)::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    transparent 48%,
+    color-mix(in srgb, var(--accent) 25%, transparent) 50%,
+    transparent 52%
+  );
+  background-size: 100% 200%;
+  opacity: 0.22;
+  animation: hologram-scan 8s linear infinite;
+}
+
+.character-display:not(.hologram-stage) > img,
+.profile-view > img {
+  animation: hologram-signal 9s linear infinite;
+}
+
+@keyframes hologram-signal {
+  0%,
+  88%,
+  92%,
+  100% {
+    filter: none;
+    clip-path: inset(0);
+  }
+  89% {
+    filter: drop-shadow(2px 0 0 #ff29495c);
+    clip-path: polygon(0 0, 100% 0, 100% 39%, 99% 39%, 99% 43%, 100% 43%, 100% 100%, 0 100%);
+  }
+  90% {
+    filter: drop-shadow(-2px 0 0 #9de4ed40);
+    clip-path: polygon(0 0, 100% 0, 100% 68%, 98% 68%, 98% 71%, 100% 71%, 100% 100%, 0 100%);
+  }
+  91% {
+    filter: drop-shadow(1px 0 0 #ff29493d);
+    clip-path: inset(0);
+  }
+}
+@keyframes hologram-echo {
+  0%,
+  87%,
+  92%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  88% {
+    opacity: 0.32;
+    transform: translateX(4px);
+    clip-path: inset(30% 0 65% 0);
+  }
+  89% {
+    opacity: 0.16;
+    transform: translateX(-3px);
+    clip-path: inset(52% 0 44% 0);
+  }
+  90% {
+    opacity: 0.3;
+    transform: translateX(2px);
+    clip-path: inset(70% 0 26% 0);
+  }
+}
+@keyframes hologram-scan {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 -100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .character-display::before,
+  .character-display::after {
+    display: none;
+  }
+  .character-display:not(.hologram-stage) > img,
+  .profile-view > img {
+    animation: none;
+  }
+}
+
+/* The portrait is pinned to the projection ring. Scenery and mist move separately. */
+.hologram-stage {
+  --projection-floor: 12%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 62%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 67%),
+    radial-gradient(ellipse at 50% 91%, #08080b80, transparent 70%);
+  contain: paint;
+}
+
+.command-hud > .hologram-stage {
+  flex: 0 1 43%;
+  height: clamp(250px, 30vw, 390px);
+}
+
+.identity-stage > .hologram-stage {
+  min-height: 390px;
+}
+
+.hologram-scenery {
+  position: absolute;
+  z-index: 0;
+  inset: 9% 1% 14%;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, #000 32%, transparent 73%);
+}
+
+.hologram-scenery .hologram-landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+  opacity: 0.62;
+  transform: none;
+  animation: scenery-drift 23s ease-in-out infinite alternate;
+}
+
+/* Tiny running lights on different paths give the distant scene its own depth. */
+.hologram-transit {
+  position: absolute;
+  left: 12%;
+  top: 31%;
+  width: 17px;
+  height: 1px;
+  opacity: 0.8;
+  color: color-mix(in srgb, var(--accent) 40%, white);
+  background: linear-gradient(90deg, transparent, currentColor);
+  filter: drop-shadow(0 0 3px currentColor);
+  animation: transit-crossing 12s linear infinite;
+}
+
+.hologram-transit-low {
+  left: 15%;
+  top: 49%;
+  width: 11px;
+  opacity: 0.65;
+  animation: transit-crossing 17s -8s linear infinite reverse;
+}
+
+.hologram-floor,
+.hologram-ring {
+  position: absolute;
+  left: 50%;
+  bottom: var(--projection-floor);
+  translate: -50% 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hologram-floor {
+  z-index: 2;
+  width: 78%;
+  height: 21%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+}
+
+.hologram-ring {
+  z-index: 2;
+  width: 64%;
+  height: 14%;
+  border: 1px solid color-mix(in srgb, var(--accent) 72%, white);
+  box-shadow: 0 0 19px color-mix(in srgb, var(--accent) 32%, transparent),
+    inset 0 0 13px color-mix(in srgb, var(--accent) 22%, transparent);
+  animation: projection-pulse 4.5s ease-in-out infinite;
+}
+
+.hologram-ring::after {
+  content: "";
+  position: absolute;
+  inset: 12% 6%;
+  border: 1px dashed color-mix(in srgb, var(--accent) 56%, transparent);
+  border-radius: 50%;
+}
+
+.hologram-stage .hologram-portrait {
+  position: absolute;
+  z-index: 3;
+  inset: 5% 1% var(--projection-floor);
+  width: 98%;
+  height: calc(95% - var(--projection-floor));
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: normal;
+  transform: none;
+  transition: none;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 30%, transparent));
+}
+
+.hologram-volumes {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse at 50% 57%, #000 43%, transparent 72%);
+}
+
+.hologram-volumes-front {
+  z-index: 4;
+  mask-image: radial-gradient(ellipse at 50% 64%, #000 43%, transparent 73%);
+}
+
+.hologram-mist {
+  position: absolute;
+  left: var(--mist-left);
+  top: var(--mist-top);
+  width: var(--mist-width);
+  height: var(--mist-height);
+  background: url(../assets/characters/holograms/mist.webp) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 15px color-mix(in srgb, var(--accent) 72%, transparent));
+  opacity: var(--mist-opacity);
+  animation: mist-drift var(--mist-speed) var(--mist-delay, 0s) ease-in-out infinite alternate;
+}
+
+.hologram-mist-behind {
+  --mist-left: 1%;
+  --mist-top: 6%;
+  --mist-width: 98%;
+  --mist-height: 76%;
+  --mist-opacity: 0.49;
+  --mist-speed: 16s;
+}
+
+.hologram-mist-upper {
+  --mist-left: 17%;
+  --mist-top: -13%;
+  --mist-width: 81%;
+  --mist-height: 57%;
+  --mist-opacity: 0.26;
+  --mist-speed: 19s;
+  --mist-delay: -10s;
+  animation-direction: alternate-reverse;
+}
+
+.hologram-mist-body {
+  --mist-left: -13%;
+  --mist-top: 26%;
+  --mist-width: 109%;
+  --mist-height: 60%;
+  --mist-opacity: 0.27;
+  --mist-speed: 11s;
+  --mist-delay: -7s;
+}
+
+.hologram-mist-front {
+  --mist-left: 13%;
+  --mist-top: 59%;
+  --mist-width: 99%;
+  --mist-height: 40%;
+  --mist-opacity: 0.35;
+  --mist-speed: 13s;
+  --mist-delay: -4s;
+  animation-direction: alternate-reverse;
+}
+
+.hologram-stage .char-stage {
+  z-index: 5;
+  bottom: 10px;
+}
+
+.char-stage b {
+  opacity: 0.6;
+}
+
+.appearance-levels {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 46px));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.appearance-level {
+  position: relative;
+  min-height: 43px;
+  padding: 8px 0;
+  border: 1px solid #49424a;
+  background: #17151c;
+  color: #e2dce4;
+  font: 700 14px var(--mono);
+}
+
+.appearance-level:is(:hover, [aria-current]) {
+  border-color: color-mix(in srgb, var(--accent) 60%, #8e858e);
+}
+
+.appearance-level[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, #17151c);
+  color: white;
+}
+
+.appearance-level[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  translate: -50%;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+}
+
+@keyframes projection-pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes scenery-drift {
+  from { transform: scale(1.11) translateX(-3%); }
+  to { transform: scale(1.19) translateX(3%); }
+}
+
+@keyframes transit-crossing {
+  0% { transform: translateX(0); opacity: 0; }
+  18%, 72% { opacity: 0.82; }
+  100% { transform: translateX(clamp(105px, 19vw, 290px)); opacity: 0; }
+}
+
+@keyframes mist-drift {
+  from { transform: translate3d(-9%, 6%, 0) scale(0.94); }
+  to { transform: translate3d(9%, -13%, 0) scale(1.08); }
+}
+
+@media (max-width: 760px) {
+  .creator > .hologram-stage { height: 380px; }
+  .appearance-levels { grid-template-columns: repeat(5, minmax(0, 52px)); }
+  .identity-stage > .hologram-stage { min-height: 325px; }
+}
+
+@media (max-width: 560px) {
+  .identity-stage { grid-template-columns: minmax(0, 1fr); }
+  .identity-stage > .hologram-stage { height: 315px; min-height: 0; }
+  .identity-stage .class-story { padding: 18px; }
+  .identity-stage .class-tabs { max-width: none; }
+}
+
+@media (max-width: 490px) {
+  .creator > .hologram-stage { height: 320px; }
+  .command-hud > .hologram-stage { flex-basis: 41%; height: 235px; }
+  .hologram-stage .char-stage { left: 7px; bottom: 7px; font-size: 9px; letter-spacing: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hologram-scenery .hologram-landscape, .hologram-transit, .hologram-mist, .hologram-ring {
+    animation: none;
+  }
+}
+

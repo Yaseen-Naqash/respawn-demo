@@ -1,0 +1,28 @@
+<div class="identity-stage" style="--accent: <%- classInfo[3] %>">
+  <%- hologramStage(classIndex, titles.length, { lazy: true }) %>
+  <div class="class-story">
+    <div class="kicker">
+      <i></i>
+      CHOOSE YOUR IDENTITY
+    </div>
+    <h2 dir="ltr"><%- classInfo[1] %></h2>
+    <h3><%- classInfo[2] %></h3>
+    <p><%- classInfo[4] %></p>
+    <div class="class-tabs">
+      <% (classData).forEach((data, index) => { %>
+      <button
+        style="--hue: <%- data[3] %>"
+        data-act="home-class"
+        data-id="<%- index %>"
+        class="<%- index === classIndex ? 'sel' : '' %>"
+        aria-pressed="<%= index === classIndex %>"
+        aria-label="<%- data[2] %>"
+        title="<%- data[2] %>"
+      >
+        <%- ic(['bolt', 'diamond', 'layers', 'compass', 'hex', 'cpu'][index], 19) %>
+      </button>
+      <% }); %>
+    </div>
+    <%- link('ساخت کاراکتر', 'join', 'line', 'user') %>
+  </div>
+</div>

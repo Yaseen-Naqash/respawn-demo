@@ -1,0 +1,19 @@
+<div class="character-display hologram-stage" data-level="<%= level %>">
+  <div class="hologram-scenery" aria-hidden="true">
+    <img class="hologram-landscape" src="<%= scenery %>" alt="" loading="<%= lazy ? 'lazy' : 'eager' %>" decoding="async">
+    <span class="hologram-transit hologram-transit-high"></span>
+    <span class="hologram-transit hologram-transit-low"></span>
+  </div>
+  <div class="hologram-volumes" aria-hidden="true">
+    <div class="hologram-mist hologram-mist-behind"></div>
+    <div class="hologram-mist hologram-mist-upper"></div>
+  </div>
+  <div class="hologram-floor" aria-hidden="true"></div>
+  <div class="hologram-ring" aria-hidden="true"></div>
+  <img class="hologram-portrait" src="<%= sprite %>" alt="<%= className %>، سطح <%= fa(level) %>" loading="<%= lazy ? 'lazy' : 'eager' %>" decoding="async">
+  <div class="hologram-volumes hologram-volumes-front" aria-hidden="true">
+    <div class="hologram-mist hologram-mist-body"></div>
+    <div class="hologram-mist hologram-mist-front"></div>
+  </div>
+  <span class="char-stage" dir="ltr">LV <%= String(level).padStart(2, '0') %> <b>·</b> <%= titles[level - 1].toUpperCase() %></span>
+</div>

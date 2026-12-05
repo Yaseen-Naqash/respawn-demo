@@ -1,0 +1,55 @@
+<div class="creator" style="--accent: <%- classInfo[3] %>">
+  <% if (appearanceLevel !== null) { %>
+  <%- hologramStage(classIndex, appearanceLevel) %>
+  <% } else { %>
+  <div class="character-display" style="--hologram-image: url(&quot;<%- assetUrl(charImage(classIndex, stageIndex)) %>&quot;)">
+    <div class="orbit"></div>
+    <%- imageTag(charImage(classIndex, stageIndex), classInfo[2]) %>
+    <span class="char-stage"><%- stages[stageIndex].toUpperCase() %> FORM</span>
+  </div>
+  <% } %>
+  <div class="creator-copy">
+    <div class="kicker">
+      <i></i>
+      CLASS SELECTION
+    </div>
+    <h2 dir="ltr"><%- classInfo[1] %></h2>
+    <h3><%- classInfo[2] %></h3>
+    <p><%- classInfo[4] %></p>
+    <h4>ظاهر کاراکتر توی هر سطح</h4>
+    <% if (appearanceLevel !== null) { %>
+    <div class="appearance-levels" role="group" aria-label="انتخاب سطح برای پیش‌نمایش">
+      <% titles.forEach((title, index) => {
+        const level = index + 1;
+        const label = `سطح ${fa(level)}، ${title}${level === currentLevel ? '، سطح فعلی' : ''}`;
+      %>
+      <button type="button" class="appearance-level"
+        data-act="preview-level" data-id="<%= level %>"
+        aria-pressed="<%= level === appearanceLevel %>"
+        aria-label="<%= label %>" title="<%= label %>"
+        <% if (level === currentLevel) { %>aria-current="true"<% } %>>
+        <span dir="ltr"><%= String(level).padStart(2, '0') %></span>
+      </button>
+      <% }); %>
+    </div>
+    <% } else { %>
+    <%- chips(stages.map((st, index) => [index, st.toUpperCase() + ' · ' + ['1–3', '4–6', '7–10'][index]]), 'stage', stageIndex) %>
+    <% } %>
+    <% if (!locked) { %>
+    <div class="choose-classes">
+      <% (classData).forEach((k, index) => { %>
+      <button
+        data-act="<%- selectAction %>"
+        data-id="<%- index %>"
+        style="--hue: <%- k[3] %>"
+        aria-pressed="<%- classIndex === index %>"
+        class="<%- classIndex === index ? 'sel' : '' %>"
+      >
+        <%- imageTag(charImage(index, 1), k[2]) %>
+        <span><%- k[2] %></span>
+      </button>
+      <% }); %>
+    </div>
+    <% } %>
+  </div>
+</div>

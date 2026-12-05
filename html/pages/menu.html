@@ -1,0 +1,19 @@
+<%- banner('CAFÉ MENU', 'منوی کافه', 'قهوه، نوشیدنی یا غذای مورد علاقه‌ت رو پیدا کن. قیمت‌ها به تومنه.', world('cafe'), 'cup') %>
+<div class="wrap page-space">
+  <div class="toolbar">
+    <label class="search-wrap">
+      <%- ic('search', 17) %>
+      <input
+        class="search-input"
+        type="search"
+        data-input="menu"
+        placeholder="اسم یا موادش رو جستجو کن"
+        value="<%- esc(filters.search) %>"
+        aria-label="جستجو در منو"
+      />
+    </label>
+    <%- chips([['all', 'همه محصولات'], ['popular', 'محبوب'], ['fresh', 'تازه'], ['available', 'موجود']], 'menu-flag', filters.menuFlag) %>
+  </div>
+  <div class="sticky"><%- chips([['all', 'همه دسته‌ها'], ...cats.map((c, index) => [index, c])], 'menu-cat', filters.cat) %></div>
+  <div id="menu-results" class="section-gap"><%- menuCards() %></div>
+</div>

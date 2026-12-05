@@ -1,0 +1,12 @@
+<div class="profile-view" style="--accent: <%- classData[profile.cls][3] %>">
+  <%- imageTag(charImage(profile.cls, stageOf(profile.xp)), profile.name) %>
+  <div>
+    <div class="kicker">PLAYER PROFILE</div>
+    <h2 dir="ltr"><%- esc(profile.name) %></h2>
+    <b><%- classData[profile.cls][2] %> · LV <%- levelOf(profile.xp) %></b>
+    <p><%- esc(allGuilds().find(guild => guild.id === profile.guild)?.name || 'بازیکن مستقل') %></p>
+    <p><%- ic('award') %> <%- me ? profile.awards.length : profile.awards %> نشان · <%- me ? profile.discovered.length : profile.col %> کشف</p>
+    <p><%- esc((me ? allAwards().filter(a => profile.awards.includes(a.id)) : allAwards().slice(profile.cls, profile.cls + 3)).slice(-3).map(a => a.name).join(' · ')) %></p>
+    <%- !me ? btn(player()?.friends.includes(id) ? 'دوستته' : player()?.sent.includes(id) ? 'درخواست ارسال شده' : 'درخواست دوستی', 'friend-send', id, 'line', 'users') : '' %>
+  </div>
+</div>

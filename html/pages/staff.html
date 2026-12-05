@@ -1,0 +1,59 @@
+<div class="wrap page-space">
+  <%- head('STAFF TERMINAL', 'پیشخوان صندوقدار', 'سفارش و تحویل جایزه توی حسابی که انتخاب کردی ثبت می‌شه.') %>
+  <div class="two-col">
+    <div class="box">
+      <h3>سفارش مشتری</h3>
+      <%- selectField('بازیکن نمونه', 'staffAccount', Object.entries(db.accounts).map(([k, account]) => [k, account.name]), staffAccount) %>
+      <div class="section-gap">
+        <form class="form-stack" data-form="cart" data-id="">
+          <label class="field">
+            محصول
+            <select name="product">
+              <% (allProducts().filter(item => item.available && unlocked(account, item)).map(item => [item.id, item.name + ' · ' + fa(item.cost)])).forEach(([optionValue, optionLabel]) => { %>
+              <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String("") ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+              <% }); %>
+            </select>
+          </label>
+          <label class="field">
+            تعداد
+            <input name="qty" type="number" value="<%- esc(1) %>" required min="1" max="20" />
+          </label>
+          <button class="btn primary" type="submit">افزودن به سفارش</button>
+        </form>
+      </div>
+      <div class="section-gap">
+        <% (items).forEach((item, n) => { %>
+        <div class="list-row">
+          <b><%- esc(item.name) %></b>
+          <small><%- fa(item.cost) %> تومان</small>
+          <%- btn('حذف', 'cart-remove', n, 'text-btn') %>
+        </div>
+        <% }); %>
+      </div>
+      <div class="stats-grid"><%- stat(fa(items.reduce((s, index) => s + index.cost, 0)), 'تومان') %><%- stat(items.reduce((s, index) => s + index.xp, 0), 'XP سفارش') %></div>
+      <button class="btn primary" data-act="staff-order" <%- items.length ? '' : 'disabled' %>>تأیید سفارش</button>
+    </div>
+    <div class="box">
+      <h3>بررسی کد جایزه</h3>
+      <form class="form-stack" data-form="verify" data-id="">
+        <label class="field">
+          کد دریافت
+          <input name="code" type="text" value="<%- esc(verifyCode) %>" placeholder="RSP-..." required dir="ltr" />
+        </label>
+        <button class="btn primary" type="submit">بررسی کد</button>
+      </form>
+      <div id="code-result"><%- verifyCode ? receipt(verifyCode) : '' %></div>
+      <h3 class="section-gap">آخرین جوایز این مشتری</h3>
+      <% if ((account.redeemed.slice(0, 5)).length) { %>
+      <% (account.redeemed.slice(0, 5)).forEach((r) => { %>
+      <div class="list-row">
+        <b><%- esc(r.name) %></b>
+        <code><%- esc(r.code) %></code>
+      </div>
+      <% }); %>
+      <% } else { %>
+      <p>این مشتری هنوز کد جایزه نداره.</p>
+      <% } %>
+    </div>
+  </div>
+</div>

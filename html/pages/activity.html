@@ -1,0 +1,41 @@
+<div class="box">
+  <h3>فعالیت‌های اخیر</h3>
+  <% if ((account.activity).length) { %>
+  <% (account.activity).forEach((classInfo) => { %>
+  <div class="list-row">
+    <b><%- esc(classInfo.text) %></b>
+    <small><%- date(classInfo.at) %></small>
+  </div>
+  <% }); %>
+  <% } else { %>
+  <p>هنوز فعالیتی ثبت نکردی.</p>
+  <% } %>
+</div>
+<div class="two-col section-gap">
+  <div class="box">
+    <h3>گردش سکه</h3>
+    <% if ((account.wallet).length) { %>
+    <% (account.wallet).forEach((t) => { %>
+    <div class="list-row">
+      <b><%- esc(t.note) %></b>
+      <span dir="ltr"><%- t.amount > 0 ? '+' : '' %><%- t.amount %> RC</span>
+    </div>
+    <% }); %>
+    <% } else { %>
+    <p>هنوز تراکنشی نداری.</p>
+    <% } %>
+  </div>
+  <div class="box">
+    <h3>سفارش‌ها</h3>
+    <% if ((account.orders).length) { %>
+    <% (account.orders).forEach((o) => { %>
+    <div class="list-row">
+      <b><%- o.items.map(id => esc(itemBy(id)?.name)).join('، ') %></b>
+      <small><%- fa(o.total) %> ت · <%- o.xp %> XP</small>
+    </div>
+    <% }); %>
+    <% } else { %>
+    <p>هنوز سفارشی نداری.</p>
+    <% } %>
+  </div>
+</div>

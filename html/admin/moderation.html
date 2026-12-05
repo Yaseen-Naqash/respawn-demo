@@ -1,0 +1,13 @@
+<div class="box">
+  <h3>خاطره‌های منتظر بررسی</h3>
+  <% if ((db.submissions).length) { %>
+  <% (db.submissions).forEach((memory) => { %>
+  <div class="list-row">
+    <b><%- esc(memory.name) %></b>
+    <%- memory.approved ? 'منتشر شده' : memory.rejected ? 'رد شده' : btn('بررسی', 'review-memory', memory.id, 'line') %>
+  </div>
+  <% }); %>
+  <% } else { %>
+  <p>هیچ خاطره‌ای منتظر بررسی نیست.</p>
+  <% } %>
+</div>

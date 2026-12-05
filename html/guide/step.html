@@ -1,0 +1,23 @@
+<div class="guide-focus" aria-hidden="true"></div>
+<section class="guide-card guide-step" aria-labelledby="guide-title">
+  <img class="guide-mascot" src="assets/guide/pix.webp" alt="" />
+  <div class="guide-identity">
+    <span class="statusdot"></span>
+    <b dir="ltr">PIX</b>
+    <span>راهنمای بازیکن</span>
+  </div>
+  <div class="guide-step-meta">
+    <span>مرحلهٔ <%= fa(index + 1) %> از <%= fa(total) %></span>
+    <% if (preview) { %>
+    <span>پیش‌نمایش با بازیکن نمونه</span>
+    <% } %>
+  </div>
+  <h2 id="guide-title" tabindex="-1"><%= step.title %></h2>
+  <p><%= step.text %></p>
+  <progress value="<%= index + 1 %>" max="<%= total %>" aria-label="پیشرفت آموزش"></progress>
+  <div class="guide-buttons">
+    <button class="btn primary" data-guide="next"><%= index === total - 1 ? 'آماده‌م، بریم' : 'مرحلهٔ بعد' %></button>
+    <button class="btn line" data-guide="previous" <%- index === 0 ? 'disabled' : '' %>>قبلی</button>
+    <button class="quiet" data-guide="skip">خروج از آموزش</button>
+  </div>
+</section>

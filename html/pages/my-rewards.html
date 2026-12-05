@@ -1,0 +1,10 @@
+<div class="card-grid two">
+  <% (account.redeemed).forEach((r) => { %>
+  <div class="box ticket">
+    <%- ic('gift', 30) %>
+    <h3><%- esc(r.name) %></h3>
+    <b dir="ltr" class="mono"><%- esc(r.code) %></b>
+    <p><%- date(r.at) %> · <%- r.delivered ? 'تحویل شده' : 'آماده تحویل' %></p>
+  </div>
+  <% }); %>
+</div>

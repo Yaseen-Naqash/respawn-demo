@@ -1,0 +1,15 @@
+<div class="guide-veil"></div>
+<section class="guide-card guide-invitation" aria-labelledby="guide-title">
+  <img class="guide-mascot" src="assets/guide/pix.webp" alt="PIX، ربات کوچک راهنمای ریسپان" />
+  <div class="guide-identity">
+    <span class="statusdot"></span>
+    <b dir="ltr">PIX</b>
+    <span>همراه تو در ریسپان</span>
+  </div>
+  <h2 id="guide-title" tabindex="-1"><%= resume ? 'از همون‌جا ادامه بدیم؟' : 'ماجرا از همین سفارش شروع می‌شه.' %></h2>
+  <p><%= resume ? 'آموزش قبلی نصفه موند. اگه خواستی، از همون‌جا ادامه می‌دیم.' : 'دوست داری کنار سفارش‌هات بازی کنی، سطح بگیری و جایزه یا تخفیف بگیری؟ من PIX هستم. می‌تونم نشونت بدم چطوریه.' %></p>
+  <div class="guide-buttons">
+    <button class="btn primary" data-guide="start"><%= resume ? 'ادامهٔ آموزش' : 'چطوریه؟ نشونم بده' %></button>
+    <button class="btn line" data-guide="skip"><%= pendingOrder ? 'فعلاً فقط سفارش می‌دم' : 'فعلاً نه' %></button>
+  </div>
+</section>

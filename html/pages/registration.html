@@ -1,0 +1,74 @@
+<div class="wrap page-space">
+  <%- head('PLAYER CREATION', 'ساخت کاراکتر') %>
+  <div class="join-steps">
+    <% (stagesFa).forEach((n, index) => { %>
+    <span class="<%- index <= joinStep ? 'on' : '' %>"><%- fa(index + 1) %> · <%- n %></span>
+    <% }); %>
+  </div>
+  <% if (joinStep < 3) { %>
+  <div class="join-frame" style="--scene: url(&quot;<%- assetUrl(world('district')) %>&quot;)">
+    <div class="box join-box">
+      <div class="kicker">RESPAWN ACCESS</div>
+      <h2><%- ['شماره‌ت رو وارد کن', 'کد آزمایشی رو بزن', 'اسم کاربری‌ت رو انتخاب کن'][joinStep] %></h2>
+      <form class="form-stack" data-form="join" data-id="">
+        <% if (joinStep === 0) { %>
+        <label class="field">
+          شماره موبایل نمونه
+          <input
+            name="phone"
+            type="tel"
+            value="<%- esc(loginNumber) %>"
+            dir="ltr"
+            inputmode="tel"
+            placeholder="09120000000"
+            required
+            maxlength="13"
+          />
+        </label>
+        <p>می‌تونی با شمارهٔ نمونهٔ 09120000000 ادامه بدی.</p>
+        <button class="btn primary" type="submit">دریافت کد نمایشی</button>
+        <% } else { %>
+        <% if (joinStep === 1) { %>
+        <label class="field">
+          کد شش رقمی · کد آزمایشی 123456
+          <input name="otp" type="text" value="" dir="ltr" inputmode="numeric" required maxlength="6" />
+        </label>
+        <button class="btn primary" type="submit">تأیید کد</button>
+        <% } else { %>
+        <label class="field">
+          Player ID
+          <input
+            name="username"
+            type="text"
+            value="<%- esc(newName) %>"
+            required
+            minlength="3"
+            maxlength="24"
+            dir="ltr"
+            placeholder="Neon_Runner"
+          />
+        </label>
+        <button class="btn primary" type="submit">انتخاب کاراکتر</button>
+        <% } %>
+        <% } %>
+      </form>
+      <%- btn('ورود سریع به حساب دمو', 'demo-login', '', 'text-btn', 'enter') %>
+    </div>
+  </div>
+  <% } else { %>
+  <% if (joinStep === 3) { %>
+  <%- selector(chosenClass, chosenStage, 'choose-class') %>
+  <div class="join-bottom"><%- btn('همین کلاس رو می‌خوام', 'confirm-class', '', 'primary', 'check') %></div>
+  <% } else { %>
+  <div class="box final-identity">
+    <%- imageTag(charImage(chosenClass, 0), classData[chosenClass][2]) %>
+    <div>
+      <h2 dir="ltr"><%- esc(newName) %></h2>
+      <p><%- classData[chosenClass][2] %> · LEVEL 01</p>
+      <p>وقتی تأیید کنی، کلاس کاراکترت ثابت می‌مونه.</p>
+      <%- btn('کاراکترم رو بساز', 'finish-join', '', 'primary', 'enter') %> <%- btn('برگرد به انتخاب کلاس', 'join-back', '', 'line') %>
+    </div>
+  </div>
+  <% } %>
+  <% } %>
+</div>

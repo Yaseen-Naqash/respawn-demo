@@ -1,0 +1,7 @@
+<div class="chips">
+  <% (options).forEach(([k, n]) => { %>
+  <button data-act="<%- action %>" data-id="<%- esc(k) %>" aria-pressed="<%- String(k) === String(value) %>" class="<%- String(k) === String(value) ? 'sel' : '' %>">
+    <%- esc(n) %>
+  </button>
+  <% }); %>
+</div>

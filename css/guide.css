@@ -1,0 +1,190 @@
+/* PIX's modal overlays the live page. Only the teaching controls receive input. */
+dialog.guide-dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  animation: none;
+}
+.guide-dialog::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.guide-veil {
+  position: absolute;
+  inset: 0;
+  background: #07060bd6;
+}
+.guide-card {
+  position: absolute;
+  z-index: 1;
+  width: min(440px, calc(100vw - 32px));
+  padding: 28px;
+  background: linear-gradient(135deg, #261820, #141319 65%);
+  border: 1px solid #91485e;
+  border-top: 2px solid #fc4567;
+  box-shadow: 0 25px 80px #0008;
+}
+.guide-invitation {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+}
+.guide-mascot {
+  position: absolute;
+  width: 116px;
+  height: 122px;
+  object-fit: contain;
+  top: -99px;
+  right: 12px;
+  filter: drop-shadow(0 10px 24px #ff204a38);
+  animation: pix-hover 4s ease-in-out infinite;
+}
+.guide-identity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #e9a1b3;
+}
+.guide-identity b {
+  font: 800 17px var(--mono);
+  letter-spacing: 2px;
+}
+.guide-identity > span:last-child {
+  color: #a795a6;
+  font-size: 11px;
+}
+.guide-identity .statusdot {
+  width: 5px;
+  height: 5px;
+  margin: 0;
+}
+.guide-card h2 {
+  font-size: 23px;
+  margin: 12px 0;
+  outline: none;
+}
+.guide-card p {
+  color: #e1d6df;
+  font-size: 14px;
+  line-height: 2;
+}
+.guide-buttons {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 22px;
+}
+.guide-buttons .btn {
+  font-size: 12px;
+  padding: 9px 14px;
+}
+.guide-buttons .quiet {
+  font-size: 11px;
+  margin-inline-start: auto;
+}
+.guide-step {
+  width: 390px;
+  bottom: 24px;
+  right: 24px;
+}
+.guide-card-left {
+  right: auto;
+  left: 24px;
+}
+.guide-step .guide-mascot {
+  width: 85px;
+  height: 91px;
+  top: -76px;
+}
+.guide-step-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  color: #a798a9;
+  font-size: 10px;
+}
+.guide-step h2 {
+  font-size: 21px;
+  margin: 7px 0 10px;
+}
+.guide-step progress {
+  height: 3px;
+  margin-top: 20px;
+}
+.guide-focus {
+  position: fixed;
+  pointer-events: none;
+  border: 1px solid #ff6c8c;
+  box-shadow:
+    0 0 0 150vmax #06060bca,
+    inset 0 0 22px #ff29490d;
+}
+.guide-dialog[aria-busy="true"] .guide-buttons {
+  pointer-events: none;
+  opacity: 0.5;
+}
+@keyframes pix-hover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+@media (max-width: 760px) {
+  .guide-step,
+  .guide-card-left {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 14px;
+    right: 14px;
+    width: auto;
+    padding: 19px;
+  }
+  .guide-card h2 {
+    font-size: 20px;
+  }
+  .guide-card p {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .guide-buttons {
+    margin-top: 14px;
+    gap: 7px;
+  }
+  .guide-step .guide-mascot {
+    width: 69px;
+    height: 75px;
+    top: -64px;
+  }
+  .guide-step-meta {
+    margin-top: 7px;
+    font-size: 9px;
+  }
+}
+@media (max-height: 520px) {
+  .guide-card {
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+    padding: 18px;
+  }
+  .guide-card .guide-mascot {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-mascot {
+    animation: none;
+  }
+}

@@ -1,0 +1,13 @@
+<section class="box section-gap">
+  <div class="split-row">
+    <h3><%- n %>ها</h3>
+    <%- add ? btn('ایجاد ' + n, 'admin-edit', kind + ':', 'line') : '' %>
+  </div>
+  <% (rows).forEach((r) => { %>
+  <div class="list-row">
+    <b><%- esc(r.name) %></b>
+    <small><%- esc(detail(r)) %></small>
+    <%- btn('ویرایش', 'admin-edit', kind + ':' + r.id, 'text-btn') %>
+  </div>
+  <% }); %>
+</section>

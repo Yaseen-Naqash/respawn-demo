@@ -1,0 +1,30 @@
+<div class="form-pane booking-pane">
+  <header class="booking-header">
+    <h2><%= space[1] %></h2>
+    <p><%= fa(space[3] * 1000) %> تومان / ساعت</p>
+  </header>
+
+  <section class="booking-date" aria-labelledby="booking-date-label">
+    <div class="booking-date-header">
+      <h3 id="booking-date-label"><%- ic('calendar', 18) %> روز بازی رو انتخاب کن</h3>
+      <span class="booking-selected-date" aria-live="polite"></span>
+    </div>
+    <div class="booking-calendar"></div>
+  </section>
+
+  <form class="form-stack booking-form" data-form="book" data-id="<%= id %>">
+    <input name="bookingDate" type="hidden" />
+    <div class="booking-fields">
+      <label class="field">
+        ساعت شروع
+        <input name="bookingTime" type="time" value="<%= time %>" required />
+      </label>
+      <label class="field">
+        مدت بازی (ساعت)
+        <input name="hours" type="number" value="1" required min="1" max="12" step="1" />
+      </label>
+    </div>
+    <p class="booking-error" role="alert" hidden></p>
+    <button class="btn primary" type="submit"><%- ic('check', 17) %> ثبت رزرو آزمایشی</button>
+  </form>
+</div>

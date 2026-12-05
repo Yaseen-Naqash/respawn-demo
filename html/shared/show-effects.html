@@ -1,0 +1,7 @@
+<div class="celebrate <%- e.icon === 'coin' ? 'gold' : '' %>">
+  <%- e.img ? imageTag(e.img, e.detail, 'evo-img') : '' %>
+  <div class="emblem"><%- ic(e.icon, 58) %></div>
+  <h2 dir="ltr"><%- esc(e.title) %></h2>
+  <p><%- esc(e.detail) %></p>
+  <%- btn(effects.length ? 'ادامه' : 'بازگشت', 'effect', '', 'primary') %>
+</div>

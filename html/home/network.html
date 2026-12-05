@@ -1,0 +1,22 @@
+<section class="network">
+  <div class="wrap network-row" dir="ltr">
+    <div class="network-id">
+      <span class="network-icon"><%- ic('signal', 18) %></span>
+      <div>
+        <b>LIVE NETWORK</b>
+        <small>آمار نمونهٔ شبکه</small>
+      </div>
+    </div>
+    <div class="network-stats">
+      <% (fields).forEach(([item, v, t]) => { %>
+      <div class="network-stat">
+        <%- ic(item, 22) %>
+        <div>
+          <b data-count="<%- v %>"><%- v.toLocaleString('en-US') %></b>
+          <small><%- t %></small>
+        </div>
+      </div>
+      <% }); %>
+    </div>
+  </div>
+</section>

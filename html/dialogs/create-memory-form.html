@@ -1,0 +1,24 @@
+<div class="form-pane">
+  <div class="kicker">CHRONICLES SUBMISSION</div>
+  <h2>ارسال خاطره</h2>
+  <form class="form-stack" data-form="memory" data-id="">
+    <label class="field">
+      عنوان خاطره
+      <input name="name" type="text" value="" required maxlength="64" />
+    </label>
+    <label class="field">
+      خاطره‌ت رو بنویس
+      <textarea required maxlength="600" name="desc"></textarea>
+    </label>
+    <label class="field">
+      اگه خواستی عکس یا ویدیو هم بذار، تا ۱ مگابایت.
+      <input type="file" name="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" />
+    </label>
+    <label>
+      <input type="checkbox" required name="consent" />
+      آدم‌هایی که توی عکس یا ویدیو مشخصن، با انتشارش موافقن.
+    </label>
+    <p>مدیر که تأییدش کنه، خاطره‌ت توی آرشیو دمو میاد.</p>
+    <button class="btn primary" type="submit">ارسال برای بررسی</button>
+  </form>
+</div>

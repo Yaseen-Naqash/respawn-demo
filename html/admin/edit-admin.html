@@ -1,0 +1,276 @@
+<div class="form-pane">
+  <div class="kicker">OPERATIONS DESK</div>
+  <h2><%- id ? 'ویرایش مورد' : 'اضافه کردن مورد' %></h2>
+  <form class="form-stack" data-form="admin" data-id="<%- esc(token) %>">
+    
+    <label class="field">
+      نام
+      <input name="name" type="text" value="<%- esc(record.name || "") %>" required maxlength="70" />
+    </label>
+    <% if (kind === "product") { %>
+    <label class="field">
+      English name
+      <input name="en" type="text" value="<%- esc(record.en || "") %>" required dir="ltr" />
+    </label>
+    <label class="field">
+      دسته
+      <select name="cat">
+        <% ([...cats, "محصول مخفی"].map((n, index) => [index, n])).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.cat) ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="field">
+      قیمت تومان
+      <input
+        name="cost"
+        type="number"
+        value="<%- esc(record.cost || 100000) %>"
+        required
+        min="<%- 1 %>"
+        max="100000000"
+        step="1"
+      />
+    </label>
+    <label class="field">
+      XP سفارش
+      <input name="xp" type="number" value="<%- esc(record.xp ?? 100) %>" required min="0" max="100000000" step="1" />
+    </label>
+    <label class="field">
+      ترکیبات
+      <input name="ingredients" type="text" value="<%- esc(record.ingredients || "") %>" required />
+    </label>
+    <label class="field">
+      توضیحات
+      <input name="desc" type="text" value="<%- esc(record.desc || "") %>" />
+    </label>
+    <label class="field">
+      تصویر
+      <select name="img">
+        <% (picOptions()).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.img) ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="field">
+      موجودی
+      <select name="available">
+        <% ([["yes", "موجود"], ["no", "ناموجود"]]).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.available === false ? "no" : "yes") ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="field">
+      شرط محصول مخفی
+      <select name="gateMetric">
+        <% (metricOptions).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.gate?.[0] || "level") ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="field">
+      مقدار لازم برای باز شدن محصول
+      <input
+        name="gateTarget"
+        type="number"
+        value="<%- esc(record.gate?.[1] || 2) %>"
+        required
+        min="<%- 1 %>"
+        max="100000000"
+        step="1"
+      />
+    </label>
+    <% } %>
+    <% if (kind === "quest" || kind === "award") { %>
+    <label class="field">
+      عنوان انگلیسی
+      <input name="en" type="text" value="<%- esc(record.en || "") %>" required />
+    </label>
+    <label class="field">
+      هدف / شرط
+      <select name="metric">
+        <% (metricOptions).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.metric || "collect") ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="field">
+      تعداد لازم
+      <input
+        name="target"
+        type="number"
+        value="<%- esc(record.target || 1) %>"
+        required
+        min="<%- 1 %>"
+        max="100000000"
+        step="1"
+      />
+    </label>
+    <label class="field">
+      پاداش XP
+      <input name="xp" type="number" value="<%- esc(record.xp ?? 100) %>" required min="0" max="100000000" step="1" />
+    </label>
+    <label class="field">
+      پاداش RC
+      <input name="rc" type="number" value="<%- esc(record.rc ?? 10) %>" required min="0" max="100000000" step="1" />
+    </label>
+    <% if (kind === "quest") { %>
+    <label class="field">
+      تصویر پرونده
+      <select name="img">
+        <% (picOptions()).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.img || world("arena")) ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="field">
+      مأموریت برای کیه؟
+      <select name="audience">
+        <% ([["all", "همه بازیکنان"], ...classData.map(c => [c[0], c[2]])]).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.audience || "all") ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="field">
+      شروع
+      <input name="start" type="datetime-local" value="<%- esc(localDate(record.start || db.start)) %>" required />
+    </label>
+    <label class="field">
+      پایان
+      <input name="end" type="datetime-local" value="<%- esc(localDate(record.end || db.start + (record.duration || 14) * day)) %>" required />
+    </label>
+    <label class="field">
+      جایزهٔ فیزیکی، اگه داره
+      <input name="physical" type="text" value="<%- esc(record.physical || "") %>" />
+    </label>
+    <p id="sms-preview">اسم مأموریت رو بنویس تا پیش‌نمایش پیامک رو ببینی.</p>
+    <% } else { %>
+    <label class="field">
+      کمیابی
+      <select name="rarity">
+        <% (rarities.map(x => [x, x])).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.rarity || "Common") ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="field">
+      نشان
+      <select name="badge">
+        <% (["award", "diamond", "hex", "trophy", "star"].map(x => [x, x])).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.badge) ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label class="field">
+      عنوان افتخار
+      <input name="title" type="text" value="<%- esc(record.title || "") %>" />
+    </label>
+    <% } %>
+    <% } %>
+    <% if (kind === "reward") { %>
+    <label class="field">
+      هزینه RC
+      <input
+        name="price"
+        type="number"
+        value="<%- esc(record.price) %>"
+        required
+        min="<%- 1 %>"
+        max="100000000"
+        step="1"
+      />
+    </label>
+    <label class="field">
+      موجودی کل
+      <input
+        name="stock"
+        type="number"
+        value="<%- esc(record.stock) %>"
+        required
+        min="<%- db.sold[id] || 0 %>"
+        max="100000000"
+        step="1"
+      />
+    </label>
+    <label class="field">
+      حداقل Level
+      <input
+        name="min"
+        type="number"
+        value="<%- esc(record.min) %>"
+        required
+        min="<%- 1 %>"
+        max="100000000"
+        step="1"
+      />
+    </label>
+    <label class="field">
+      شرایط دریافت
+      <input name="desc" type="text" value="<%- esc(record.desc) %>" />
+    </label>
+    <% } %>
+    <% if (kind === "event") { %>
+    <label class="field">
+      ظرفیت
+      <input
+        name="capacity"
+        type="number"
+        value="<%- esc(record.capacity) %>"
+        required
+        min="<%- participantCount(record) %>"
+        max="100000000"
+        step="1"
+      />
+    </label>
+    <label class="field">
+      تاریخ رویداد
+      <input name="at" type="datetime-local" value="<%- esc(localDate(record.at)) %>" required />
+    </label>
+    <label class="field">
+      جایزه
+      <input name="prize" type="text" value="<%- esc(record.prize) %>" />
+    </label>
+    <label class="field">
+      برندهٔ رویداد
+      <select name="winner">
+        <% ([["", "انتخاب نشده"], ...allPlayers().map(account => [account.id, account.name]), ...Object.entries(db.accounts).map(([key, account]) => ["account-" + key, account.name])]).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(db.winners[id] || "") ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <% } %>
+    <% if (kind === "guild") { %>
+    <label class="field">
+      معرفی گروه
+      <input name="desc" type="text" value="<%- esc(record.desc) %>" />
+    </label>
+    <% } %>
+    <% if (kind === "user") { %>
+    <label class="field">
+      پروفایل عمومی
+      <select name="public">
+        <% ([["yes", "فعال"], ["no", "خصوصی"]]).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.public === false ? "no" : "yes") ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <% } %>
+    <% if (kind === "fame") { %>
+    <label class="field">
+      قهرمان
+      <select name="uid">
+        <% (allPlayers().map(account => [account.id, account.name])).forEach(([optionValue, optionLabel]) => { %>
+        <option value="<%- esc(optionValue) %>" <%- String(optionValue) === String(record.uid) ? 'selected' : '' %>><%- esc(optionLabel) %></option>
+        <% }); %>
+      </select>
+    </label>
+    <% } %>
+    <button class="btn primary" type="submit">
+      <% if (kind === 'quest') { %>
+      انتشار مأموریت و اعلان نمایشی
+      <% } else { %>
+      ذخیره تغییرات
+      <% } %>
+    </button>
+  </form>
+</div>

@@ -1,0 +1,56 @@
+<div class="command-hud" style="--accent: <%- classData[account.cls][3] %>">
+  <%- hologramStage(account.cls, level) %>
+  <div class="hud-data">
+    <div class="kicker"><%- classData[account.cls][1] %></div>
+    <h2 dir="ltr"><%- esc(account.name) %></h2>
+    <p>LV <%- String(level).padStart(2, '0') %> · <%- titles[level - 1] %></p>
+    <%- meter(account.xp - thresholds[level - 1], nextLevelXP ? nextLevelXP - thresholds[level - 1] : 1) %>
+    <small dir="ltr"><%- account.xp.toLocaleString('en-US') %> XP / <%- nextLevelXP ? nextLevelXP.toLocaleString('en-US') : 'MAX LEVEL' %></small>
+    <p>فرم سطح <%= fa(level) %> رو داری.</p>
+    <%- link('فرم‌های بعدی رو ببین', 'character', 'line', 'scan') %>
+  </div>
+</div>
+<div class="stats-grid"><%- stat(account.rc + ' RC', 'موجودی سکه') %><%- stat(account.claims.length, 'مأموریت کامل') %><%- stat(account.discovered.length, 'محصول کشف‌شده') %><%- stat(account.awards.length, 'نشان کسب‌شده') %></div>
+<div class="two-col">
+  <div class="box">
+    <h3>مأموریت بعدی</h3>
+    <% (allQuests().filter(quest => !account.claims.includes(quest.id) && questOpen(account, quest)).slice(0, 2)).forEach((quest) => { %>
+    <p><%- esc(quest.name) %> · <%- fa(Math.min(progress(account, quest.metric), quest.target)) %> / <%- fa(quest.target) %></p>
+    <%- meter(progress(account, quest.metric), quest.target) %>
+    <% }); %>
+    <%- link('مرکز مأموریت', 'missions', 'text-btn') %>
+  </div>
+  <div class="box">
+    <h3>دوست‌ها و گروهت</h3>
+    <p>گروه · <%- esc(guild?.name || 'مستقل') %></p>
+    <p><%- fa(account.friends.length) %> دوست · رتبه <%- fa(rankData().findIndex(profile => profile.id === 'self') + 1) || '—' %></p>
+    <p><%- fa(allProducts().filter(item => item.gate && unlocked(account, item)).length) %> پروندهٔ مخفی باز کردی</p>
+    <%- link('دوستان', 'friends', 'text-btn') %>
+  </div>
+  <div class="box">
+    <h3>آخرین نشان‌ها</h3>
+    <% if ((account.awards.slice(-3)).length) { %>
+    <% (account.awards.slice(-3)).forEach((id) => { %>
+    <p><%- ic('award', 16) %> <%- esc(allAwards().find(classInfo => classInfo.id === id)?.name) %></p>
+    <% }); %>
+    <% } else { %>
+    <p>هنوز نشانی نگرفتی.</p>
+    <% } %>
+    <%- link('تالار نشان‌ها', 'achievements', 'text-btn') %>
+  </div>
+  <div class="box">
+    <h3>آخرین فعالیت‌ها</h3>
+    <% if ((account.activity.slice(0, 2)).length) { %>
+    <% (account.activity.slice(0, 2)).forEach((classInfo) => { %>
+    <p><%- esc(classInfo.text) %></p>
+    <% }); %>
+    <% } else { %>
+    <p>هنوز کاری ثبت نکردی.</p>
+    <% } %>
+    <%- link('تاریخچه بازیکن', 'activity', 'text-btn') %>
+  </div>
+</div>
+<div class="box section-gap">
+  <h3>رویداد بعدی</h3>
+  <%- btn(esc(allEvents()[0].name), 'event', 'e0', 'line', 'calendar') %> <%- btn('مرکز اعلان‌ها', 'notifications', '', 'line', 'bell') %>
+</div>

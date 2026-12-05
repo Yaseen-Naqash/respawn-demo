@@ -1,0 +1,16 @@
+<div class="form-pane">
+  <div class="kicker">NETWORK INBOX</div>
+  <h2>مرکز اعلان‌ها</h2>
+  <%- account?.requests.length ? link('درخواست دوستی جدید', 'friends', 'line', 'users') : '' %><%- account?.events.length ? link('یادآوری رویدادهای ثبت‌نام‌شده', 'events', 'line', 'calendar') : '' %>
+  <% if ((notes.slice(0, 30)).length) { %>
+  <% (notes.slice(0, 30)).forEach((a) => { %>
+  <div class="list-row">
+    <%- ic('bell', 15) %>
+    <b><%- esc(a.text) %></b>
+    <small><%- date(a.at) %></small>
+  </div>
+  <% }); %>
+  <% } else { %>
+  <p>هنوز اعلانی نداری.</p>
+  <% } %>
+</div>

@@ -1,0 +1,23 @@
+<%- banner('RESPAWN CHRONICLES', 'ماشین زمان ریسپان', 'EVERY MOMENT BECOMES HISTORY', world('chronicle'), 'camera') %>
+<div class="wrap page-space">
+  <div class="toolbar"><%- selectField('سال', 'year', [['all', 'همه سال‌ها'], ...[...new Set(all.map(memory => persianParts(memory.date)[0]))].map(y => [y, fa(y)])], filters.year) %><%- selectField('ماه', 'month', [['all', 'همه ماه‌ها'], ...['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'].map((memory, index) => [index + 1, memory])], filters.month) %><%- btn('ارسال خاطره', 'memory-form', '', 'primary', 'camera') %><%- link('تالار افتخارات', 'hall', 'line', 'trophy') %></div>
+  <%- chips([['all', 'همه خاطرات'], ...['گردهمایی', 'مسابقه', 'گروه', 'کافه', 'رکورد'].map(n => [n, n]), ['video', 'ویدیو']], 'mem-filter', filters.memory) %>
+  <div class="timeline">
+    <% if ((list).length) { %>
+    <% (list).forEach((memory) => { %>
+    <article class="memory-card">
+      <time><%- date(memory.date) %></time>
+      <button data-act="memory" data-id="<%- esc(memory.id) %>">
+        <%- imageTag(memory.img, memory.name) %>
+        <div>
+          <span><%- memory.video ? ic('play', 18) + ' ویدیو' : esc(memory.type) %></span>
+          <h3><%- esc(memory.name) %></h3>
+        </div>
+      </button>
+    </article>
+    <% }); %>
+    <% } else { %>
+    <%- empty('برای این تاریخ هنوز خاطره‌ای نداریم.') %>
+    <% } %>
+  </div>
+</div>

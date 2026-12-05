@@ -1,0 +1,16 @@
+<div class="card-grid three">
+  <% (allProducts().filter(item => item.gate)).forEach((item) => { %>
+  <% if (unlocked(account, item)) { %>
+  <%- productCard(item) %>
+  <% } else { %>
+  <article class="card locked">
+    <div class="sealed"><%- imageTag(item.img, 'سیلوئت محصول مخفی') %><%- ic('lock', 30) %></div>
+    <div class="card-pad">
+      <small class="mono">ACCESS DENIED</small>
+      <h3>پروندهٔ رمزگذاری‌شده</h3>
+      <p><%- fa(item.gate[1]) %> <%- metrics[item.gate[0]] %></p>
+    </div>
+  </article>
+  <% } %>
+  <% }); %>
+</div>

@@ -1,0 +1,13 @@
+<div class="box">
+  <% (allGuilds().map((guild, index) => ({
+  ...guild,
+  score: Math.floor((guild.xp + (db.guildXP[guild.id] || 0)) * (filters.period === 'week' ? .18 + index % 3 * .035 : filters.period === 'month' ? .48 + index % 3 * .04 : 1))
+})).sort((a, b) => b.score - a.score)).forEach((guild, index) => { %>
+  <div class="list-row">
+    <%- fa(index + 1) %>
+    <span style="color: <%- guild.color %>"><%- ic(guild.icon) %></span>
+    <b><%- esc(guild.name) %></b>
+    <%- guild.score %> GXP <%- link('گروه', 'squads', 'text-btn') %>
+  </div>
+  <% }); %>
+</div>

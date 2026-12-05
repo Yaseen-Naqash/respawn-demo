@@ -1,0 +1,14 @@
+<div class="box section-gap">
+  <h3>درخواست‌های دریافت</h3>
+  <% if ((redemptions).length) { %>
+  <% (redemptions).forEach((r) => { %>
+  <div class="list-row">
+    <b><%- esc(r.name) %></b>
+    <code><%- esc(r.code) %></code>
+    <%- r.delivered ? 'تحویل شده' : btn('تأیید تحویل', 'deliver', r.code, 'line') %>
+  </div>
+  <% }); %>
+  <% } else { %>
+  <p>هنوز کسی درخواست جایزه نداده.</p>
+  <% } %>
+</div>

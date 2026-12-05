@@ -1,0 +1,15 @@
+<div class="box">
+  <form class="form-stack" data-form="settings" data-id="">
+    <label class="field">
+      شناسه بازیکن
+      <input name="name" type="text" value="<%- esc(account.name) %>" required minlength="3" maxlength="24" />
+    </label>
+    <label>
+      <input type="checkbox" name="public" <%- account.public ? 'checked' : '' %> />
+      بقیه بتونن رتبه‌م رو ببینن
+    </label>
+    <button class="btn primary" type="submit">ذخیره تنظیمات</button>
+  </form>
+  <%- btn('خروج از حساب', 'logout', '', 'line') %>
+  <%- btn('آموزش دوباره با PIX', 'guide', '', 'line') %>
+</div>

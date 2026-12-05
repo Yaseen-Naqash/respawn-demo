@@ -1,0 +1,23 @@
+<%- imageTag(cafeEvent.img, cafeEvent.name, 'modal-photo') %>
+<div class="modal-detail">
+  <div class="kicker"><%- cafeEvent.en %></div>
+  <h2><%- esc(cafeEvent.name) %></h2>
+  <p><%- date(cafeEvent.at) %> · <%- clock(cafeEvent.at) %> · ظرفیت <%- fa(cafeEvent.capacity) %> نفر · <%- fa(participantCount(cafeEvent)) %> شرکت‌کننده</p>
+  <p>ده دقیقه زودتر بیا، نوبت رو رعایت کن و به بقیهٔ بازیکن‌ها احترام بذار.</p>
+  <p>جایزه · <%- esc(cafeEvent.prize) %></p>
+  <% if (past) { %>
+  <h3>نتیجه نهایی</h3>
+  <%- btn('قهرمان · ' + esc(winner?.name || 'بازیکن'), 'profile', winner?.id || 'u0', 'line', 'trophy') %> <%- link('تصاویر و افتخارات', 'hall', 'line') %>
+  <% } else { %>
+  <p data-countdown="<%- cafeEvent.at %>"><%- countdown(cafeEvent.at) %></p>
+  <% if (player()?.events.includes(id)) { %>
+  <p class="tag">ثبت‌نام آزمایشی‌ت انجام شد.</p>
+  <% } else { %>
+  <% if (participantCount(cafeEvent) >= cafeEvent.capacity) { %>
+  <p>دیگه جا نداره.</p>
+  <% } else { %>
+  <%- btn('شرکت در رویداد', 'join-event', id, 'primary', 'calendar') %>
+  <% } %>
+  <% } %>
+  <% } %>
+</div>

@@ -1,0 +1,44 @@
+<div class="card-grid three section-gap">
+  <% if ((list).length) { %>
+  <% (list).forEach((quest) => { %>
+  <% const val = account ? progress(account, quest.metric) : 0; %>
+  <% const got = claimed.includes(quest.id); %>
+  <% const ready = val >= quest.target; %>
+  <% const expired = !isAward && account && !questOpen(account, quest); %>
+  <article class="card mission <%- isAward ? 'achievement' : '' %>">
+    <% if (isAward) { %>
+    <div class="badge-stage <%- ready || got ? 'lit' : 'dim' %>" data-rarity="<%- quest.rarity %>">
+      <div><%- ic(quest.badge || 'award', 41) %></div>
+      <small><%- quest.rarity %></small>
+    </div>
+    <% } else { %>
+    <%- imageTag(quest.img, quest.name) %>
+    <% } %>
+    <div class="card-pad">
+      <small class="mono"><%- esc(quest.en) %></small>
+      <h3><%- esc(quest.name) %></h3>
+      <p><%- fa(quest.target) %> <%- esc(metrics[quest.metric]) %></p>
+      <%- meter(got ? quest.target : val, quest.target) %>
+      <div class="meta-list">
+        <small><%- fa(Math.min(got ? quest.target : val, quest.target)) %> / <%- fa(quest.target) %></small>
+        <small dir="ltr"><%- quest.xp %> XP · <%- quest.rc %> RC</small>
+      </div>
+      <% if (!isAward) { %>
+      <p><%- quest.type || 'فردی' %> · <%- quest.difficulty || 'متوسط' %> · <%- countdown(quest.end || db.start + quest.duration * day) %></p>
+      <% } %>
+      <% if (got) { %>
+      <span class="tag">پاداش رو گرفتی</span>
+      <% } else { %>
+      <% if (expired) { %>
+      <span class="tag">فعلاً فعال نیست</span>
+      <% } else { %>
+      <%- ready ? btn('دریافت پاداش', 'claim', quest.id, 'primary', 'gift') : btn('هدف رو ببین', 'objective', quest.id, 'line', 'target') %>
+      <% } %>
+      <% } %>
+    </div>
+  </article>
+  <% }); %>
+  <% } else { %>
+  <%- empty('اینجا چیزی برای نمایش نیست.') %>
+  <% } %>
+</div>

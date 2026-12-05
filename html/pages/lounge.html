@@ -1,0 +1,31 @@
+<%- banner('GAMING LOUNGE', 'سالن بازی ریسپان', 'جای بازیت رو انتخاب کن و یه نوبت آزمایشی رزرو کن.', world('lounge'), 'game') %>
+<div class="wrap page-space">
+  <div class="card-grid three">
+    <% (spaces).forEach(([en, name, img, cost, cap, games, desc], index) => { %>
+    <article class="card">
+      <%- imageTag(world(img), name) %>
+      <div class="card-pad">
+        <small class="mono"><%- en %></small>
+        <h3><%- name %></h3>
+        <p><%- desc %></p>
+        <p dir="ltr"><%- games %></p>
+        <div class="meta-list">
+          <span>ظرفیت <%- fa(cap) %> نفر</span>
+          <span><%- fa(cost * 1000) %> تومان / ساعت</span>
+        </div>
+        <p><%- index === 4 ? 'هنوز آماده نیست' : 'می‌تونی رزروش کنی' %></p>
+        <button class="btn line" data-act="book" data-id="<%- index %>" <%- index === 4 ? 'disabled' : '' %>>رزرو آزمایشی</button>
+      </div>
+    </article>
+    <% }); %>
+  </div>
+  <h2 class="section-gap">ویترین تجهیزات</h2>
+  <div class="showcase">
+    <% ([25, 27, 26, 28, 22, 19]).forEach((item) => { %>
+    <figure>
+      <%- imageTag(rewardImg(rewards[item]), rewards[item].name) %>
+      <figcaption><%- rewards[item].name %></figcaption>
+    </figure>
+    <% }); %>
+  </div>
+</div>

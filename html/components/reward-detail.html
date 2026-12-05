@@ -1,0 +1,12 @@
+<%- imageTag(rewardImg(r), r.name, 'modal-photo') %>
+<div class="modal-detail">
+  <div class="kicker">BLACK MARKET</div>
+  <h2><%- esc(r.name) %></h2>
+  <p><%- esc(r.desc) %></p>
+  <p>حداقل سطح <%- fa(r.min) %> · موجودی <%- fa(r.stock - (db.sold[id] || 0)) %> عدد</p>
+  <div class="split-row">
+    <b class="gold mono"><%- r.price %> RC</b>
+    <span>موجودی تو <%- fa(account?.rc || 0) %> RC</span>
+  </div>
+  <button class="btn primary" data-act="redeem" data-id="<%- id %>" <%- ok && available ? '' : 'disabled' %>><%- ok && available ? 'جایزه رو بگیر' : 'فعلاً نمی‌تونی این جایزه رو بگیری' %></button>
+</div>

@@ -1,0 +1,75 @@
+<%- hero() %><%- network() %>
+<div class="wrap home-content">
+  <section class="discover" id="discover">
+    <%- sectionTitle('EXPLORE RESPAWN', 'با ریسپان آشنا شو', `<span class="sect-note">کافه، بازی و کاراکتر خودت</span>`) %>
+    <div class="districts"><%- districts.map(districtCard).join('') %></div>
+  </section>
+  <section class="loop-section">
+    <%- sectionTitle('HOW IT WORKS', 'از اولین سفارش تا اولین جایزه‌ت') %>
+    <div class="loop">
+      <% ([['cup', 'قهوه‌ت رو سفارش بده', 'ORDER'], ['bolt', 'XP بگیر', 'EARN XP'], ['level', 'سطحت رو بالا ببر', 'LEVEL UP'], ['target', 'مأموریتت رو انجام بده', 'QUEST'], ['coin', 'سکه بگیر', 'EARN RC'], ['gift', 'جایزه‌ت رو انتخاب کن', 'REDEEM']]).forEach(([item, label, k]) => { %>
+      <div>
+        <%- ic(item, 27) %>
+        <strong><%- label %></strong>
+        <small><%- k %></small>
+      </div>
+      <% }); %>
+    </div>
+  </section>
+  <section id="home-identity"><%- classShow() %></section>
+  <section>
+    <%- sectionTitle('BAR SELECTION', 'محبوب‌های کافه', link('کل منو', 'menu', 'text-btn')) %>
+    <div class="product-grid">
+      <% ([12, 21, 28, 36]).forEach((item) => { %>
+      <%- productCard(itemBy('p' + item)) %>
+      <% }); %>
+    </div>
+  </section>
+  <section class="feature-duo"><%- feature('missions', 'arena', 'MISSION CONTROL', 'مأموریت‌های فعال', missions[0].name + ' · 150 XP + 30 RC') %><%- feature('shop', 'trophy', 'BLACK MARKET', 'جوایز ویژه ریسپان', 'سکه‌هات رو خرج جایزه کن.') %></section>
+  <section>
+    <%- sectionTitle('COMMUNITY SIGNAL', 'بازیکن‌ها و گروه‌های ریسپان') %>
+    <div class="community-high">
+      <div>
+        <h3><%- ic('trophy') %> بازیکنان برتر</h3>
+        <% (players.slice(0, 3)).forEach((account, index) => { %>
+        <button class="brief-row" data-act="profile" data-id="<%- account.id %>">
+          <strong><%- fa(index + 1) %></strong>
+          <%- imageTag(charImage(account.cls), '', 'avatar') %>
+          <b dir="ltr"><%- account.name %></b>
+          <small>LV <%- levelOf(account.xp) %></small>
+        </button>
+        <% }); %>
+        <%- link('جدول رتبه‌بندی', 'ranks', 'text-btn') %>
+      </div>
+      <div>
+        <h3><%- ic('hex') %> گروه‌های محبوب</h3>
+        <% (guilds.slice(0, 3)).forEach((guild, index) => { %>
+        <a href="#squads" class="brief-row">
+          <span style="color: <%- guild.color %>"><%- ic(guild.icon) %></span>
+          <b dir="ltr"><%- guild.name %></b>
+          <small><%- fa(5 + index) %> عضو</small>
+        </a>
+        <% }); %>
+        <%- link('گروه‌ها رو ببین', 'squads', 'text-btn') %>
+      </div>
+      <div>
+        <h3><%- ic('calendar') %> رویدادهای بعدی</h3>
+        <% (allEvents().slice(0, 3)).forEach((e) => { %>
+        <button class="brief-row" data-act="event" data-id="<%- e.id %>">
+          <b><%- e.name %></b>
+          <small><%- date(e.at) %></small>
+        </button>
+        <% }); %>
+        <%- link('تقویم رویدادها', 'events', 'text-btn') %>
+      </div>
+    </div>
+  </section>
+  <section class="feature-duo"><%- feature('chronicles', 'chronicle', 'RESPAWN CHRONICLES', 'خاطرات منطقه', 'ماشین زمان ریسپان') %><%- feature('hall', 'trophy', 'HALL OF FAME', 'تالار افتخارات', 'LEGENDS NEVER DIE') %></section>
+  <div class="final-call">
+    <div>
+      <div class="kicker">PLAYER CONNECTION</div>
+      <h2>کاراکترت رو بساز و شروع کن.</h2>
+    </div>
+    <%- link('ساخت کاراکتر', 'join', 'primary', 'enter') %>
+  </div>
+</div>

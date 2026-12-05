@@ -1,0 +1,17 @@
+<div class="box section-gap">
+  <h3><%- [...cats, 'منوی مخفی'][archiveCat] %></h3>
+  <%- meter(found, part.length) %>
+  <p><%- fa(found) %> از <%- fa(part.length) %> محصول رو کشف کردی · <%- fa(Math.round(found / Math.max(1, part.length) * 100)) %>٪ · نشان Full Shelf</p>
+</div>
+<div class="card-grid three section-gap">
+  <% (part).forEach((item) => { %>
+  <article class="card <%- account?.discovered.includes(item.id) ? '' : 'undiscovered' %>">
+    <%- imageTag(item.img, 'کارت محصول') %>
+    <div class="card-pad">
+      <h3><%- !unlocked(account, item) ? 'پرونده محرمانه' : esc(item.name) %></h3>
+      <p><%- account?.discovered.includes(item.id) ? 'کشف شده' : 'کشف نشده' %></p>
+      <%- unlocked(account, item) ? btn('مشاهده محصول', 'product', item.id, 'text-btn') : '' %>
+    </div>
+  </article>
+  <% }); %>
+</div>

@@ -1,0 +1,11 @@
+<div class="form-pane">
+  <h2><%- esc(memory.name) %></h2>
+  <% if (memory.video) { %>
+  <video controls src="<%- esc(memory.src) %>"></video>
+  <% } else { %>
+  <%- imageTag(memory.img, memory.name) %>
+  <% } %>
+  <p><%- esc(memory.desc) %></p>
+  <p>فرستنده تأیید کرده که افراد با انتشار موافقن.</p>
+  <%- btn('تأیید و انتشار', 'moderate', 'ok:' + id, 'primary') %> <%- btn('رد محتوا', 'moderate', 'no:' + id, 'line') %>
+</div>

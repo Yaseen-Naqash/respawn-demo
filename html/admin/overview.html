@@ -1,0 +1,25 @@
+<div class="stats-grid">
+  <% ([[ac.length + players.length, 'مشتریان'], [orders.length, 'سفارش‌ها'], [orders.reduce((s, o) => s + o.total, 0), 'فروش فرضی (تومان)'], [ac.length, 'بازیکنان فعال دمو'], [ac.reduce((s, account) => s + account.xp, 0), 'XP ثبت‌شده'], [ac.flatMap(account => account.wallet).reduce((s, t) => s + Math.max(0, t.amount), 0), 'RC صادرشده'], [ac.flatMap(account => account.wallet).reduce((s, t) => s + Math.max(0, -t.amount), 0), 'RC مصرف‌شده'], [allQuests().filter(quest => !quest.end || quest.end > now()).length, 'مأموریت فعال'], [redemptions.length, 'جوایز دریافت‌شده'], [Math.round(ac.filter(account => account.orders.length > 1).length / ac.length * 100) + '٪', 'مراجعه مجدد']]).forEach(([v, n]) => { %>
+  <%- stat(typeof v === 'number' ? fa(v) : v, n) %>
+  <% }); %>
+</div>
+<div class="two-col">
+  <div class="box">
+    <h3>محصولات محبوب</h3>
+    <% (topMenu.slice(0, 6)).forEach(([n, k]) => { %>
+    <div class="list-row">
+      <b><%- esc(n) %></b>
+      <%- fa(k) %> سفارش
+    </div>
+    <% }); %>
+  </div>
+  <div class="box">
+    <h3>کلاس‌های بازیکنان</h3>
+    <% (classData).forEach((c, index) => { %>
+    <div class="list-row">
+      <b><%- c[2] %></b>
+      <%- fa([...allPlayers(), ...ac].filter(account => account.cls === index).length) %>
+    </div>
+    <% }); %>
+  </div>
+</div>

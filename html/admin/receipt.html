@@ -1,0 +1,5 @@
+<div class="box section-gap">
+  <b><%- esc(r.name) %> · <%- esc(account.name) %></b>
+  <p><%- r.delivered ? 'قبلاً تحویل داده شده' : esc(r.code) %></p>
+  <%- r.delivered ? '' : btn('تأیید تحویل', 'deliver', r.code, 'primary', 'check') %>
+</div>

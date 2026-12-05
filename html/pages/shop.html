@@ -1,0 +1,23 @@
+<div class="market-banner">
+  <div class="kicker">RC REWARD SHOP</div>
+  <h1 dir="ltr">BLACK MARKET</h1>
+  <h2>بازار جوایز ریسپان</h2>
+  <p class="gold"><%- ic('coin', 18) %> <%- account ? account.rc : 0 %> RC</p>
+</div>
+<%- chips([['all', 'تمام جوایز'], ...rewardGroups.map((n, index) => [index, n])], 'shop-cat', shopCat) %>
+<div class="card-grid three section-gap">
+  <% (allRewards().filter(r => shopCat === 'all' || r.cat === +shopCat)).forEach((r) => { %>
+  <article class="card">
+    <%- imageTag(rewardImg(r), r.name) %>
+    <div class="card-pad">
+      <small><%- rewardGroups[r.cat] %></small>
+      <h3><%- esc(r.name) %></h3>
+      <div class="meta-list">
+        <b class="gold mono"><%- r.price %> RC</b>
+        <span>LV <%- r.min %> · <%- fa(r.stock - (db.sold[r.id] || 0)) %> عدد</span>
+      </div>
+      <%- btn('جزئیات جایزه', 'reward-detail', r.id, 'line', 'gift') %>
+    </div>
+  </article>
+  <% }); %>
+</div>

@@ -1,0 +1,224 @@
+/* The mobile menu is an independent drawer, using the existing modal focus trap. */
+dialog.navigation-drawer {
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(440px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-inline-end: 1px solid #6c2b3c;
+  background: #101013;
+  animation: navigation-enter 260ms ease-out;
+}
+
+.navigation-drawer::backdrop {
+  background: #050508bc;
+}
+.navigation-drawer .x {
+  top: 20px;
+  left: 20px;
+  border-color: #53404a;
+}
+.navigation-content {
+  padding: 27px 24px max(24px, env(safe-area-inset-bottom));
+}
+.navigation-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.navigation-heading .brand {
+  margin-inline-end: 48px;
+}
+.navigation-network {
+  font: 10px var(--mono);
+  letter-spacing: 1.5px;
+  color: #b2b1bb;
+  direction: ltr;
+}
+.navigation-identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 24px -24px 12px;
+  padding: 25px 24px;
+  min-height: 130px;
+  border-block: 1px solid #4b2933;
+  background:
+    linear-gradient(270deg, #211015ed, #2110159c),
+    url(../assets/world/hero.webp) center 55% / cover;
+}
+.navigation-identity > div {
+  flex: 1;
+}
+.navigation-caption {
+  color: #ff9aab;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.navigation-identity h2 {
+  font-size: 24px;
+  margin: 5px 0 10px;
+}
+.navigation-avatar {
+  width: 63px;
+  height: 76px;
+  object-position: center 13%;
+  border: 1px solid #89404f;
+}
+.navigation-identity strong {
+  display: block;
+  font: 700 20px var(--mono);
+  text-align: right;
+  margin: 5px 0;
+}
+.navigation-identity small {
+  color: #d3bfc8;
+  font: 11px var(--mono);
+}
+.navigation-identity small span {
+  color: var(--red);
+}
+.navigation-profile,
+.navigation-join {
+  color: #ffc0ca;
+}
+.navigation-join {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.navigation-primary > a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 3px;
+  border-bottom: 1px solid #30272e;
+  font-weight: 650;
+  font-size: 17px;
+}
+.navigation-primary > a:hover,
+.navigation-primary > a[aria-current] {
+  color: #ff6a84;
+}
+.navigation-link-icon {
+  color: #c17a8b;
+}
+.navigation-chevron {
+  margin-inline-start: auto;
+  color: #8a6c77;
+}
+.navigation-player {
+  margin: 23px 0;
+}
+.navigation-player summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #e6d9df;
+}
+.navigation-player summary::-webkit-details-marker {
+  display: none;
+}
+.navigation-player[open] summary > svg {
+  transform: rotate(180deg);
+}
+.navigation-player nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 14px;
+  margin-top: 15px;
+}
+.navigation-player a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 0;
+  font-size: 12px;
+  color: #bbb0b8;
+}
+.navigation-player a svg {
+  color: #826c79;
+}
+.navigation-player a:hover,
+.navigation-player a[aria-current] {
+  color: #ff8196;
+}
+.navigation-guide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px;
+  text-align: right;
+  border: 1px solid #67404c;
+  background: #241820;
+}
+.navigation-guide img {
+  width: 56px;
+  height: 60px;
+  object-fit: contain;
+}
+.navigation-guide > span {
+  flex: 1;
+}
+.navigation-guide b {
+  display: block;
+  font-size: 14px;
+}
+.navigation-guide small {
+  display: block;
+  font-size: 11px;
+  color: #c2b0bc;
+}
+.navigation-guide > svg {
+  color: #ff7b96;
+}
+.navigation-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 22px;
+}
+.navigation-bottom > span {
+  font: 8px var(--mono);
+  letter-spacing: 1px;
+  color: #897783;
+}
+.navigation-bottom button {
+  font-size: 11px;
+}
+@keyframes navigation-enter {
+  from {
+    transform: translateX(40px);
+    opacity: 0.2;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (max-width: 360px) {
+  .navigation-content {
+    padding-inline: 18px;
+  }
+  .navigation-identity {
+    margin-inline: -18px;
+    padding-inline: 18px;
+  }
+  .navigation-primary > a {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.navigation-drawer {
+    animation: none;
+  }
+}

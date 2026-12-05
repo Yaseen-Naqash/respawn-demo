@@ -1,0 +1,22 @@
+<div class="form-pane">
+  <div class="kicker">PRESENTER CONTROLS</div>
+  <h2>کنترل دمو</h2>
+  <p>هر حساب دمو جداست و پیشرفتش توی همین مرورگر می‌مونه.</p>
+  <div class="demo-modes">
+    <% ([['new', 'بازیکن تازه', 'LV 01'], ['active', 'بازیکن فعال', 'LV 07'], ['legend', 'بازیکن افسانه‌ای', 'LV 10'], ['admin', 'مدیر', 'ADMIN'], ['staff', 'صندوقدار', 'STAFF']]).forEach(([id, t, en]) => { %>
+    <button data-act="scenario" data-id="<%- id %>">
+      <b><%- t %></b>
+      <small><%- en %></small>
+    </button>
+    <% }); %>
+  </div>
+  <% if (player() && db.role === 'player') { %>
+  <h3>سناریوهای دمو</h3>
+  <div class="nav-list">
+    <% ([['order', 'سفارش آزمایشی'], ['level', 'سطح رو با سفارش بالا ببر'], ['evolution', 'پیش‌نمایش تکامل'], ['quest', 'تکمیل مأموریت'], ['legendary', 'نشان لجندری'], ['earn', 'دریافت RC از مأموریت'], ['redeem', 'دریافت جایزه'], ['secret', 'باز شدن منوی مخفی'], ['collection', 'تکمیل مجموعه'], ['select', 'پیش‌نمایش کلاس‌ها'], ['publish', 'انتشار مأموریت']]).forEach(([id, n]) => { %>
+    <%- btn(n, 'run-demo', id, 'line') %>
+    <% }); %>
+  </div>
+  <% } %>
+  <div class="section-gap"><%- btn('شروع دوبارهٔ دمو', 'reset-prompt', '', 'text-btn') %></div>
+</div>

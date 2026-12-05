@@ -1,0 +1,18 @@
+<div class="card-grid three section-gap">
+  <% (allGuilds()).forEach((guild, index) => { %>
+  <article class="card guild-card" style="--accent: <%- guild.color %>">
+    <div class="guild-mark"><%- ic(guild.icon, 47) %></div>
+    <div class="card-pad">
+      <h3 dir="ltr"><%- esc(guild.name) %></h3>
+      <p><%- esc(guild.desc) %></p>
+      <small>GXP <%- guild.xp + (db.guildXP[guild.id] || 0) %> · رتبه <%- fa(index + 1) %></small>
+      <div>
+        <%- btn('جزئیات گروه', 'guild-detail', guild.id, 'line') %>
+        <% if (account?.guild === guild.id) { %>
+        <span class="tag">عضو هستی</span>
+        <% } %>
+      </div>
+    </div>
+  </article>
+  <% }); %>
+</div>
